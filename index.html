@@ -1,0 +1,2053 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hell Queen'z — Ultimate Gaming Community</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+:root{--bg-1:#1a0005;--bg-2:#140001;--accent:#d80000;--accent-2:#e44848;--accent-3:#ff6b6b;--glass:rgba(255,255,255,0.04);--card-bg:rgba(216,0,0,0.07);--text:#ffdfdf;--soft-shadow:0 10px 30px rgba(0,0,0,0.45);--radius:18px;--ui-scale:1;--wave-color-1:rgba(200,0,0,0.06);--wave-color-2:rgba(170,0,0,0.03);--flame-color-1:rgba(255,160,160,0.03);--flame-color-2:rgba(255,160,160,0.02);--sparkle-gradient:linear-gradient(90deg,var(--accent),var(--accent-2));--sparkle-shadow:0 0 10px rgba(228,72,72,0.8);}
+.theme-cyber{--bg-1:#0a0a2a;--bg-2:#00001a;--accent:#00f3ff;--accent-2:#0080ff;--accent-3:#00b3ff;--text:#e0f8ff;--soft-shadow:0 10px 30px rgba(0,0,0,0.9);--wave-color-1:rgba(0,243,255,0.1);--wave-color-2:rgba(0,128,255,0.05);--flame-color-1:rgba(0,243,255,0.08);--flame-color-2:rgba(0,128,255,0.04);--sparkle-gradient:linear-gradient(90deg,#00f3ff,#0080ff);--sparkle-shadow:0 0 15px rgba(0,243,255,0.9);}
+.theme-matrix{--bg-1:#001a00;--bg-2:#000d00;--accent:#00ff00;--accent-2:#00cc00;--accent-3:#009900;--text:#e0ffe0;--soft-shadow:0 10px 30px rgba(0,0,0,0.7);--wave-color-1:rgba(0,255,0,0.1);--wave-color-2:rgba(0,204,0,0.05);--flame-color-1:rgba(0,255,0,0.08);--flame-color-2:rgba(0,204,0,0.04);--sparkle-gradient:linear-gradient(90deg,#00ff00,#00cc00);--sparkle-shadow:0 0 15px rgba(0,255,0,0.9);}
+.theme-amethyst{--bg-1:#1a001a;--bg-2:#0d000d;--accent:#9d00ff;--accent-2:#cc66ff;--accent-3:#e6b3ff;--text:#f5e6ff;--soft-shadow:0 10px 30px rgba(0,0,0,0.6);--wave-color-1:rgba(157,0,255,0.08);--wave-color-2:rgba(204,102,255,0.04);--flame-color-1:rgba(230,179,255,0.06);--flame-color-2:rgba(204,102,255,0.03);--sparkle-gradient:linear-gradient(90deg,#9d00ff,#cc66ff);--sparkle-shadow:0 0 15px rgba(157,0,255,0.8);}
+.theme-sunset{--bg-1:#1a0a00;--bg-2:#0d0500;--accent:#ff6600;--accent-2:#ff9933;--accent-3:#ffcc99;--text:#fff5e6;--soft-shadow:0 10px 30px rgba(0,0,0,0.5);--wave-color-1:rgba(255,102,0,0.08);--wave-color-2:rgba(255,153,51,0.04);--flame-color-1:rgba(255,204,153,0.06);--flame-color-2:rgba(255,153,51,0.03);--sparkle-gradient:linear-gradient(90deg,#ff6600,#ff9933);--sparkle-shadow:0 0 15px rgba(255,102,0,0.8);}
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{height:100%;font-family:'Poppins',sans-serif;background:linear-gradient(180deg,var(--bg-1),var(--bg-2));color:var(--text);overflow-x:hidden;transition:background 0.5s ease,color 0.5s ease;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;}
+.scene{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none;overflow:hidden;}
+.wave{position:absolute;width:200%;height:200%;border-radius:40%;background:linear-gradient(180deg,var(--wave-color-1),var(--wave-color-2));opacity:0.6;animation:wave 18s linear infinite;transform-origin:center;}
+.wave.w2{animation-duration:28s;background:linear-gradient(180deg,var(--wave-color-2),var(--wave-color-1));transform:translateY(10%) rotate(20deg);}
+@keyframes wave{0%{transform:translateX(0) rotate(0);}100%{transform:translateX(-50%) rotate(360deg);}}
+.flames{position:absolute;top:-10%;left:-10%;right:-10%;bottom:-10%;background:radial-gradient(circle at 10% 20%,var(--flame-color-1),transparent 10%),radial-gradient(circle at 80% 70%,var(--flame-color-2),transparent 12%);mix-blend-mode:overlay;filter:blur(6px);animation:flame 12s linear infinite;}
+@keyframes flame{0%{transform:translateX(0);}50%{transform:translateX(6%);}100%{transform:translateX(0);}}
+.sparkle{position:absolute;width:6px;height:6px;border-radius:50%;background:var(--sparkle-gradient);opacity:0.9;box-shadow:var(--sparkle-shadow);filter:blur(0.4px);pointer-events:none;animation:floaty 6s linear infinite;}
+@keyframes floaty{0%{transform:translateY(0) scale(0.8);opacity:0.2;}50%{opacity:1;transform:translateY(-40px) scale(1.1);}100%{transform:translateY(0) scale(0.8);opacity:0.2;}}
+.particles{position:fixed;top:0;left:0;width:100%;height:100%;z-index:1;pointer-events:none;}
+.particle{position:absolute;width:4px;height:4px;background:var(--accent);border-radius:50%;box-shadow:0 0 10px var(--accent);opacity:0.7;animation:particleFloat 15s infinite linear;}
+@keyframes particleFloat{0%{transform:translateY(100vh) translateX(0) rotate(0deg);opacity:0;}10%{opacity:0.8;}90%{opacity:0.8;}100%{transform:translateY(-100px) translateX(100px) rotate(360deg);opacity:0;}}
+.neon-glow{filter:drop-shadow(0 0 10px var(--accent));}
+.neon-text{text-shadow:0 0 10px var(--accent),0 0 20px var(--accent),0 0 30px var(--accent);}
+.lazy-fade-in{opacity:0;transform:translateY(30px);transition:all 0.8s ease 0.3s;}
+.lazy-fade-in.visible{opacity:1;transform:translateY(0);}
+header{position:relative;z-index:8;width:100%;display:flex;align-items:center;justify-content:space-between;padding:18px 28px;transition:all 0.5s ease;background:rgba(26,0,5,0.5);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,0.05);}
+.brand{display:flex;gap:14px;align-items:center;position:relative;}
+.brand .logo{width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:flex;align-items:center;justify-content:center;box-shadow:0 8px 28px rgba(216,0,0,0.18),inset 0 1px 0 rgba(255,255,255,0.03);position:relative;z-index:6;transform-origin:center;animation:pulse 2s infinite;transition:all 0.5s ease;}
+@keyframes pulse{0%{transform:scale(1);box-shadow:0 8px 28px rgba(var(--accent-rgb),0.18);}50%{transform:scale(1.05);box-shadow:0 12px 35px rgba(var(--accent-rgb),0.3);}100%{transform:scale(1);box-shadow:0 8px 28px rgba(var(--accent-rgb),0.18);}}
+.wing-layer{position:absolute;left:-18px;top:-28px;width:300px;height:120px;z-index:5;pointer-events:none;filter:drop-shadow(0 8px 26px rgba(var(--accent-rgb),0.12));}
+.wing{transform-origin:50% 50%;animation:flap 5s ease-in-out infinite;stroke:var(--accent);stroke-width:8;fill:none;opacity:0.15;}
+.wing.r{transform:scaleX(-1) translateX(-8%);animation-delay:0.25s;}
+@keyframes flap{0%{transform:translateY(0) rotate(-6deg) scale(1);}25%{transform:translateY(-6px) rotate(-2deg) scale(1.02);}50%{transform:translateY(0) rotate(2deg) scale(1);}75%{transform:translateY(-6px) rotate(-2deg) scale(1.02);}100%{transform:translateY(0) rotate(-6deg) scale(1);}}
+.brand h1{font-size:18px;margin:0;font-weight:700;letter-spacing:0.6px;transition:color 0.5s ease;}
+nav{display:flex;gap:18px;align-items:center;}
+nav a{color:var(--text);text-decoration:none;padding:8px 12px;border-radius:10px;transition:all 0.3s ease;position:relative;overflow:hidden;}
+nav a:hover{background:rgba(255,255,255,0.02);transform:translateY(-2px);box-shadow:0 5px 15px rgba(var(--accent-rgb),0.1);}
+nav a.active{background:rgba(255,255,255,0.05);color:var(--accent);font-weight:600;}
+nav a:before{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.1),transparent);transition:left 0.5s ease;}
+nav a:hover:before{left:100%;}
+.controls{display:flex;gap:12px;align-items:center;}
+.icon-btn{width:46px;height:46px;border-radius:12px;background:var(--glass);display:flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,0.03);cursor:pointer;transition:all 0.3s ease;backdrop-filter:blur(6px);position:relative;overflow:hidden;}
+.icon-btn:hover{transform:translateY(-6px) scale(1.05);box-shadow:0 14px 34px rgba(var(--accent-rgb),0.12);}
+.icon-btn:after{content:'';position:absolute;top:50%;left:50%;width:0;height:0;background:rgba(var(--accent-rgb),0.1);border-radius:50%;transform:translate(-50%,-50%);transition:width 0.3s ease,height 0.3s ease;}
+.icon-btn:hover:after{width:100px;height:100px;}
+.hero{position:relative;z-index:7;width:100%;max-width:1200px;margin:28px auto 0;padding:36px;display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center;transition:all 0.5s ease;}
+.hero-card{background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01));border-radius:var(--radius);padding:28px;box-shadow:var(--soft-shadow);position:relative;overflow:hidden;transform-style:preserve-3d;transition:all 0.5s ease;}
+.hero h2{margin:0 0 10px;font-size:34px;line-height:1.02;color:var(--text);text-shadow:0 8px 30px rgba(var(--accent-rgb),0.06);transition:all 0.5s ease;}
+.hero p{margin:0 0 22px;color:var(--text);opacity:0.95;transition:all 0.5s ease;}
+.cta-row{display:flex;gap:14px;align-items:center;justify-content:flex-start;width:100%;margin-top:20px;}
+.home-hero{text-align:center;padding:120px 20px 80px;position:relative;z-index:6;transition:all 0.5s ease;}
+.home-hero h1{font-size:4rem;margin-bottom:20px;background:linear-gradient(90deg,var(--accent),var(--accent-2),var(--accent-3));-webkit-background-clip:text;-webkit-text-fill-color:transparent;text-shadow:0 10px 30px rgba(var(--accent-rgb),0.3);transition:all 0.5s ease;}
+.home-hero p{font-size:1.5rem;max-width:700px;margin:0 auto 40px;color:var(--text);opacity:0.9;transition:all 0.5s ease;}
+.home-features{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:30px;max-width:1200px;margin:80px auto;padding:0 20px;}
+.feature-card{background:var(--card-bg);border-radius:var(--radius);padding:30px;text-align:center;transition:all 0.5s ease;border:1px solid rgba(var(--accent-rgb),0.05);}
+.feature-card:hover{transform:translateY(-10px) scale(1.02);box-shadow:0 20px 40px rgba(var(--accent-rgb),0.15);}
+.feature-icon{font-size:3rem;margin-bottom:20px;color:var(--accent);transition:all 0.5s ease;}
+.feature-card h3{margin-bottom:15px;font-size:1.5rem;transition:color 0.5s ease;}
+.feature-card p{color:var(--text);opacity:0.8;transition:all 0.5s ease;}
+.home-stats{display:flex;justify-content:space-around;max-width:1000px;margin:100px auto;padding:50px 20px;background:var(--glass);border-radius:var(--radius);transition:all 0.5s ease;}
+.stat{text-align:center;}
+.stat-number{font-size:3rem;font-weight:700;margin-bottom:10px;color:var(--accent);transition:all 0.5s ease;}
+.stat-label{font-size:1.2rem;color:var(--text);opacity:0.8;transition:all 0.5s ease;}
+.home-cta{text-align:center;padding:80px 20px;background:var(--card-bg);margin-top:100px;position:relative;transition:all 0.5s ease;}
+.home-cta h2{font-size:2.5rem;margin-bottom:30px;transition:color 0.5s ease;}
+.btn{padding:14px 28px;border-radius:12px;background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#fff;border:none;font-weight:700;cursor:pointer;transition:all 0.3s ease;display:inline-flex;align-items:center;justify-content:center;position:relative;overflow:hidden;z-index:1;}
+.btn:hover{transform:translateY(-5px) scale(1.05);box-shadow:0 15px 30px rgba(var(--accent-rgb),0.3);}
+.btn.ghost{background:transparent;border:2px solid var(--accent);color:var(--text);}
+.btn.ghost:hover{background:rgba(var(--accent-rgb),0.1);}
+.btn:before{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.2),transparent);z-index:-1;transition:left 0.5s ease;}
+.btn:hover:before{left:100%;}
+.section-title{text-align:center;font-size:2.5rem;margin-bottom:50px;position:relative;transition:color 0.5s ease;}
+.section-title:after{content:'';position:absolute;bottom:-15px;left:50%;transform:translateX(-50%);width:80px;height:4px;background:linear-gradient(90deg,var(--accent),var(--accent-2));border-radius:2px;transition:all 0.5s ease;}
+.main-hero{position:relative;min-height:80vh;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;}
+.main-hero-bg{display: none !important;position:absolute;top:0;left:0;width:100%;height:100%;background:linear-gradient(135deg,var(--accent),var(--accent-2),var(--accent-3));opacity:0.1;z-index:-1;animation:pulseBg 20s infinite;}
+@keyframes pulseBg{0%{transform:scale(1);opacity:0.1;}50%{transform:scale(1.05);opacity:0.15;}100%{transform:scale(1);opacity:0.1;}}
+.main-hero-content{max-width:800px;padding:0 20px;z-index:2;}
+.main-hero h1{font-size:5rem;margin-bottom:20px;background:linear-gradient(90deg,var(--accent),var(--accent-2),var(--accent-3));-webkit-background-clip:text;-webkit-text-fill-color:transparent;text-shadow:0 10px 30px rgba(var(--accent-rgb),0.3);animation:glow 3s ease-in-out infinite;transition:all 0.5s ease;}
+@keyframes glow{0%,100%{filter:drop-shadow(0 0 10px rgba(var(--accent-rgb),0.5));}50%{filter:drop-shadow(0 0 20px rgba(var(--accent-rgb),0.8));}}
+.main-hero p{font-size:1.8rem;margin-bottom:40px;color:var(--text);opacity:0.9;animation:fadeIn 2s;transition:all 0.5s ease;}
+@keyframes fadeIn{from{opacity:0;}to{opacity:0.9;}}
+.story-rules-section{max-width:1200px;margin:100px auto;padding:0 20px;}
+.story-rules-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;}
+.story-card,.rules-card{background:var(--card-bg);border-radius:var(--radius);padding:40px;border:1px solid rgba(var(--accent-rgb),0.05);transition:all 0.5s ease;animation:slideUp 1s ease-out;}
+@keyframes slideUp{from{opacity:0;transform:translateY(50px);}to{opacity:1;transform:translateY(0);}}
+.story-card:hover,.rules-card:hover{transform:translateY(-10px) scale(1.02);box-shadow:0 20px 40px rgba(var(--accent-rgb),0.15);}
+.story-card h3,.rules-card h3{font-size:2rem;margin-bottom:25px;color:var(--accent);transition:all 0.5s ease;}
+.story-card p,.rules-card p{font-size:1.1rem;line-height:1.7;margin-bottom:20px;color:var(--text);opacity:0.9;transition:all 0.5s ease;}
+.rules-list{list-style:none;padding:0;}
+.rules-list li{margin-bottom:15px;padding-left:30px;position:relative;animation:fadeInLeft 1s ease-out;transition:all 0.5s ease;}
+.rules-list li:nth-child(odd){animation-delay:0.2s;}
+.rules-list li:nth-child(even){animation-delay:0.4s;}
+@keyframes fadeInLeft{from{opacity:0;transform:translateX(-30px);}to{opacity:1;transform:translateX(0);}}
+.rules-list li:before{content:'🔥';position:absolute;left:0;top:0;color:var(--accent);transition:all 0.5s ease;}
+.support-section{max-width:1200px;margin:100px auto;padding:0 20px;}
+.support-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;}
+.support-rules{background:var(--card-bg);border-radius:var(--radius);padding:40px;border:1px solid rgba(var(--accent-rgb),0.05);transition:all 0.5s ease;}
+.support-rules h3{font-size:2rem;margin-bottom:25px;color:var(--accent);transition:all 0.5s ease;}
+.support-discord{background:var(--card-bg);border-radius:var(--radius);padding:40px;text-align:center;border:1px solid rgba(var(--accent-rgb),0.05);display:flex;flex-direction:column;justify-content:center;align-items:center;transition:all 0.5s ease;}
+.support-discord h3{font-size:2rem;margin-bottom:25px;color:var(--accent);transition:all 0.5s ease;}
+.discord-icon{font-size:5rem;margin-bottom:30px;color:var(--accent);animation:bounce 2s infinite;transition:all 0.5s ease;}
+@keyframes bounce{0%,100%{transform:translateY(0);}50%{transform:translateY(-10px);}}
+.discord-btn{padding:15px 30px;font-size:1.2rem;}
+.gallery-section{max-width:1400px;margin:100px auto;padding:0 20px;}
+.gallery-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:30px;}
+.gallery-item{position:relative;border-radius:var(--radius);overflow:hidden;height:250px;transition:all 0.5s ease;animation:zoomIn 1s ease-out;}
+@keyframes zoomIn{from{opacity:0;transform:scale(0.5);}to{opacity:1;transform:scale(1);}}
+.gallery-item:hover{transform:translateY(-10px) rotate(2deg) scale(1.02);box-shadow:0 20px 40px rgba(var(--accent-rgb),0.2);}
+.gallery-item img{width:100%;height:100%;object-fit:cover;transition:transform 0.5s ease;}
+.gallery-item:hover img{transform:scale(1.2) rotate(-2deg);}
+.gallery-tag{position:absolute;bottom:0;left:0;right:0;background:rgba(0,0,0,0.7);padding:10px;text-align:center;color:#fff;transform:translateY(100%);transition:transform 0.3s ease;}
+.gallery-item:hover .gallery-tag{transform:translateY(0);}
+.servers-section{max-width:1200px;margin:100px auto;padding:0 20px;}
+.servers-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(350px,1fr));gap:30px;}
+.server-card{background:var(--card-bg);border-radius:var(--radius);overflow:hidden;border:1px solid rgba(var(--accent-rgb),0.05);transition:all 0.5s ease;animation:flipIn 1s ease-out;}
+@keyframes flipIn{from{opacity:0;transform:rotateY(90deg);}to{opacity:1;transform:rotateY(0);}}
+.server-card:hover{transform:translateY(-10px) rotateX(5deg);box-shadow:0 20px 40px rgba(var(--accent-rgb),0.15);}
+.server-image{height:200px;background:#081a22;position:relative;overflow:hidden;}
+.server-image img{width:100%;height:100%;object-fit:cover;transition:transform 0.5s ease;}
+.server-card:hover .server-image img{transform:scale(1.1) rotate(1deg);}
+.server-content{padding:25px;}
+.server-info{display:flex;justify-content:space-between;margin-bottom:15px;}
+.server-info-item{text-align:center;}
+.server-info-label{font-size:0.9rem;color:var(--text);opacity:0.8;margin-bottom:5px;transition:all 0.5s ease;}
+.server-info-value{font-size:1.1rem;font-weight:600;transition:color 0.5s ease;}
+.server-owners{margin-top:20px;}
+.server-owners h4{margin-bottom:10px;color:var(--accent);transition:all 0.5s ease;}
+.owners-list{display:flex;gap:10px;flex-wrap:wrap;}
+.owner-tag{padding:5px 10px;background:rgba(var(--accent-rgb),0.2);border-radius:20px;font-size:0.9rem;animation:pulse 2s infinite;transition:all 0.5s ease;}
+@keyframes pulse{0%,100%{transform:scale(1);}50%{transform:scale(1.05);}}
+.clips-section{max-width:1200px;margin:100px auto;padding:0 20px;}
+.clips-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:30px;}
+.clip-card{background:var(--card-bg);border-radius:var(--radius);overflow:hidden;border:1px solid rgba(var(--accent-rgb),0.05);transition:all 0.5s ease;animation:slideInRight 1s ease-out;}
+@keyframes slideInRight{from{opacity:0;transform:translateX(50px);}to{opacity:1;transform:translateX(0);}}
+.clip-card:hover{transform:translateY(-10px) scale(1.02);box-shadow:0 20px 40px rgba(var(--accent-rgb),0.15);}
+.clip-video{height:200px;background:#000;position:relative;}
+.clip-video iframe{width:100%;height:100%;border:0;}
+.clip-content{padding:20px;}
+.clip-content h3{margin-bottom:10px;font-size:1.3rem;transition:color 0.5s ease;}
+.clip-content p{color:var(--text);opacity:0.8;margin-bottom:15px;transition:all 0.5s ease;}
+.clip-meta{display:flex;justify-content:space-between;color:var(--text);opacity:0.7;font-size:0.9rem;transition:all 0.5s ease;}
+.join-discord-section{max-width:1200px;margin:100px auto;padding:80px 20px;background:var(--card-bg);border-radius:var(--radius);text-align:center;position:relative;overflow:hidden;transition:all 0.5s ease;}
+.join-discord-section:before{content:'';position:absolute;top:0;left:0;right:0;bottom:0;background:linear-gradient(135deg,var(--accent),var(--accent-2),var(--accent-3));opacity:0.05;z-index:0;animation:pan 30s infinite linear;}
+@keyframes pan{0%{background-position:0% 0%;}100%{background-position:100% 100%;}}
+.join-discord-content{position:relative;z-index:1;}
+.join-discord-section h2{font-size:3rem;margin-bottom:30px;background:linear-gradient(90deg,var(--accent),var(--accent-2),var(--accent-3));-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:colorShift 5s infinite;transition:all 0.5s ease;}
+@keyframes colorShift{0%,100%{filter:hue-rotate(0deg);}50%{filter:hue-rotate(45deg);}}
+.join-discord-section p{font-size:1.3rem;max-width:800px;margin:0 auto 40px;color:var(--text);opacity:0.9;transition:all 0.5s ease;}
+.discord-features{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:30px;margin-bottom:50px;}
+.discord-feature{background:rgba(0,0,0,0.3);border-radius:var(--radius);padding:30px;transition:all 0.5s ease;animation:fadeInUp 1s ease-out;}
+@keyframes fadeInUp{from{opacity:0;transform:translateY(30px);}to{opacity:1;transform:translateY(0);}}
+.discord-feature:hover{transform:translateY(-5px) scale(1.05);background:rgba(var(--accent-rgb),0.1);}
+.discord-feature-icon{font-size:3rem;margin-bottom:20px;color:var(--accent);animation:spin 10s infinite linear;transition:all 0.5s ease;}
+@keyframes spin{from{transform:rotate(0deg);}to{transform:rotate(360deg);}}
+.discord-feature h3{margin-bottom:15px;font-size:1.5rem;transition:color 0.5s ease;}
+.discord-feature p{color:var(--text);opacity:0.8;margin:0;transition:all 0.5s ease;}
+.gallery-panel-section{max-width:1400px;margin:100px auto;padding:0 20px;}
+.gallery-panel{position:relative;height:600px;border-radius:var(--radius);overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,0.5);}
+.gallery-panel-slide{width:100%;height:100%;position:absolute;top:0;left:0;opacity:0;transition:opacity 1s ease;background-size:cover;background-position:center;display:flex;align-items:flex-end;justify-content:center;}
+.gallery-panel-slide.active{opacity:1;}
+.gallery-panel-content{background:rgba(0,0,0,0.7);padding:30px;width:100%;text-align:center;transform:translateY(100%);transition:transform 0.5s ease;backdrop-filter:blur(10px);}
+.gallery-panel-slide.active .gallery-panel-content{transform:translateY(0);}
+.gallery-panel-title{font-size:2.5rem;margin-bottom:15px;color:var(--accent);transition:all 0.5s ease;}
+.gallery-panel-description{font-size:1.2rem;color:var(--text);max-width:800px;margin:0 auto;transition:all 0.5s ease;}
+.gallery-panel-arrows{position:absolute;top:50%;transform:translateY(-50%);width:100%;display:flex;justify-content:space-between;padding:0 30px;z-index:10;}
+.gallery-panel-arrow{background:rgba(0,0,0,0.5);border:none;color:white;font-size:2rem;width:60px;height:60px;border-radius:50%;cursor:pointer;transition:all 0.3s ease;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(10px);}
+.gallery-panel-arrow:hover{background:var(--accent);transform:scale(1.1);}
+.gallery-panel-indicators{position:absolute;bottom:20px;left:0;right:0;display:flex;justify-content:center;gap:15px;z-index:10;}
+.gallery-panel-indicator{width:15px;height:15px;border-radius:50%;background:rgba(255,255,255,0.5);cursor:pointer;transition:all 0.3s ease;}
+.gallery-panel-indicator.active{background:var(--accent);transform:scale(1.2);}
+footer{margin-top:50px;padding:28px 20px 80px;text-align:center;color:var(--text);opacity:0.9;z-index:3;transition:all 0.5s ease;}
+footer small{display:block;opacity:0.6;}
+.loader{display:none;text-align:center;padding:40px;}
+.loader.active{display:block;}
+.spinner{width:50px;height:50px;border:5px solid rgba(255,255,255,0.1);border-top:5px solid var(--accent);border-radius:50%;animation:spin 1s linear infinite;margin:0 auto 20px;}
+@keyframes spin{0%{transform:rotate(0deg);}100%{transform:rotate(360deg);}}
+.fade-in{opacity:0;transform:translateY(30px);transition:all 0.6s ease;}
+.fade-in.visible{opacity:1;transform:translateY(0);}
+.mobile-menu-toggle{display:none;flex-direction:column;justify-content:space-between;width:30px;height:21px;cursor:pointer;z-index:101;margin-left:15px;}
+.mobile-menu-toggle span{display:block;height:3px;width:100%;background:var(--accent);border-radius:3px;transition:all 0.3s ease;}
+.mobile-menu-toggle.active span:nth-child(1){transform:translateY(9px) rotate(45deg);}
+.mobile-menu-toggle.active span:nth-child(2){opacity:0;}
+.mobile-menu-toggle.active span:nth-child(3){transform:translateY(-9px) rotate(-45deg);}
+@media (max-width:980px){.hero{grid-template-columns:1fr;padding:20px;}.home-hero h1{font-size:3rem;}.home-hero p{font-size:1.2rem;}.home-stats{flex-direction:column;gap:40px;}.story-rules-grid,.support-grid{grid-template-columns:1fr;}.main-hero h1{font-size:3.5rem;}.main-hero p{font-size:1.4rem;}.join-discord-section h2{font-size:2.5rem;}.gallery-panel{height:400px;}.mobile-menu-toggle{display:flex;}header nav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--bg-1);flex-direction:column;padding:20px;box-shadow:var(--soft-shadow);z-index:100;border-top:1px solid rgba(var(--accent-rgb),0.1);}header nav.active{display:flex;animation:slideDown 0.3s ease;}@keyframes slideDown{from{opacity:0;transform:translateY(-10px);}to{opacity:1;transform:translateY(0);}}nav a{padding:12px 16px;text-align:center;border-bottom:1px solid rgba(255,255,255,0.05);}nav a:last-child{border-bottom:none;}}
+@media (max-width:520px){.hero h2{font-size:26px;}.controls{gap:8px;}.home-hero h1{font-size:2.5rem;}.home-hero p{font-size:1rem;}.home-features{grid-template-columns:1fr;}.section-title{font-size:2rem;}.main-hero h1{font-size:2.5rem;}.main-hero p{font-size:1.2rem;}.gallery-grid,.servers-grid,.clips-grid{grid-template-columns:1fr;}.discord-features{grid-template-columns:1fr;}.gallery-panel{height:300px;}.gallery-panel-title{font-size:1.8rem;}.gallery-panel-description{font-size:1rem;}}
+.bot-button{position:fixed;bottom:40px;right:40px;width:100px;height:100px;background:linear-gradient(135deg,var(--accent),var(--accent-2));border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 15px 40px rgba(var(--accent-rgb),0.4);z-index:10000;transition:all 0.5s ease;animation:pulse 2s infinite;border:3px solid rgba(255,255,255,0.2);}
+.bot-button:hover{transform:scale(1.2) rotate(15deg);box-shadow:0 20px 50px rgba(var(--accent-rgb),0.6);}
+.bot-button i{font-size:40px;color:white;transition:all 0.5s ease;}
+@keyframes pulse{0%{transform:scale(1);}50%{transform:scale(1.1);}100%{transform:scale(1);}}
+.chat-bot-window{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);width:90vw;height:85vh;max-width:1200px;max-height:900px;background:var(--card-bg);border-radius:25px;box-shadow:0 25px 80px rgba(0,0,0,0.6);z-index:10001;display:none;flex-direction:column;backdrop-filter:blur(20px);border:2px solid rgba(var(--accent-rgb),0.3);overflow:hidden;transition:all 0.5s ease;}
+.chat-bot-window.active{display:flex;animation:windowAppear 0.4s ease;}
+@keyframes windowAppear{from{opacity:0;transform:translate(-50%,-50%) scale(0.8);}to{opacity:1;transform:translate(-50%,-50%) scale(1);}}
+.chat-header{background:linear-gradient(90deg,var(--accent),var(--accent-2));padding:30px;display:flex;align-items:center;gap:25px;flex-shrink:0;min-height:120px;border-bottom:3px solid rgba(255,255,255,0.2);transition:all 0.5s ease;}
+.bot-avatar{width:80px;height:80px;background:rgba(255,255,255,0.25);border-radius:50%;display:flex;align-items:center;justify-content:center;border:3px solid rgba(255,255,255,0.3);box-shadow:0 8px 25px rgba(0,0,0,0.3);transition:all 0.5s ease;}
+.bot-avatar i{font-size:36px;color:white;transition:all 0.5s ease;}
+.bot-info{flex:1;}
+.bot-info h3{margin:0;color:white;font-size:32px;font-weight:700;margin-bottom:8px;text-shadow:0 4px 15px rgba(0,0,0,0.3);transition:all 0.5s ease;}
+.status{color:rgba(255,255,255,0.95);font-size:18px;display:flex;align-items:center;gap:10px;font-weight:500;}
+.status::before{content:'';width:14px;height:14px;background:#4ade80;border-radius:50%;animation:pulse 2s infinite;box-shadow:0 0 15px #4ade80;}
+.chat-controls{display:flex;gap:15px;margin-left:auto;}
+.header-btn{background:rgba(255,255,255,0.2);border:none;width:60px;height:60px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;cursor:pointer;transition:all 0.3s ease;font-size:24px;border:2px solid rgba(255,255,255,0.3);}
+.header-btn:hover{background:rgba(255,255,255,0.3);transform:scale(1.15) rotate(10deg);box-shadow:0 8px 20px rgba(0,0,0,0.3);}
+.close-btn{background:rgba(255,87,87,0.8);border:none;width:60px;height:60px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;cursor:pointer;transition:all 0.3s ease;font-size:26px;border:2px solid rgba(255,255,255,0.3);}
+.close-btn:hover{background:rgba(255,87,87,1);transform:scale(1.15) rotate(90deg);box-shadow:0 8px 20px rgba(255,87,87,0.5);}
+.chat-container{flex:1;display:flex;flex-direction:column;min-height:0;}
+.chat-messages{flex:1;padding:30px;overflow-y:auto;display:flex;flex-direction:column;gap:25px;background:rgba(0,0,0,0.1);}
+.message{display:flex;flex-direction:column;max-width:85%;animation:messageSlide 0.3s ease;}
+@keyframes messageSlide{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+.bot-message{align-self:flex-start;}
+.user-message{align-self:flex-end;}
+.message-content{padding:25px 30px;border-radius:25px;position:relative;word-wrap:break-word;line-height:1.6;font-size:18px;box-shadow:0 8px 25px rgba(0,0,0,0.2);border:2px solid rgba(255,255,255,0.1);}
+.bot-message .message-content{background:linear-gradient(135deg,rgba(255,255,255,0.15),rgba(255,255,255,0.1));border-bottom-left-radius:8px;}
+.user-message .message-content{background:linear-gradient(135deg,var(--accent),var(--accent-2));border-bottom-right-radius:8px;color:white;text-shadow:0 2px 8px rgba(0,0,0,0.3);}
+.message-content p{margin:0 0 12px 0;font-size:18px;line-height:1.6;}
+.message-content p:last-child{margin-bottom:0;}
+.message-image{width:100%;max-width:500px;border-radius:15px;margin:15px 0;box-shadow:0 8px 25px rgba(0,0,0,0.3);border:3px solid rgba(255,255,255,0.1);transition:transform 0.3s ease;}
+.message-image:hover{transform:scale(1.02);}
+.server-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:20px 0;}
+.server-card{background:rgba(0,0,0,0.2);border-radius:15px;padding:20px;border:2px solid rgba(255,255,255,0.1);transition:all 0.5s ease;}
+.server-card img{width:100%;border-radius:10px;margin-bottom:15px;}
+.server-card h4{color:var(--accent);margin-bottom:10px;font-size:20px;transition:all 0.5s ease;}
+.server-info{display:flex;justify-content:space-between;margin-top:10px;font-size:14px;}
+.server-info span{background:rgba(var(--accent-rgb),0.2);padding:5px 10px;border-radius:20px;transition:all 0.5s ease;}
+.message-time{font-size:14px;color:rgba(255,255,255,0.7);margin-top:10px;text-align:right;font-weight:500;}
+.bot-message .message-time{text-align:left;}
+.chat-input-container{padding:30px;border-top:3px solid rgba(255,255,255,0.15);display:flex;gap:20px;flex-shrink:0;background:rgba(0,0,0,0.2);align-items:center;min-height:120px;}
+#chatInput{flex:1;background:rgba(255,255,255,0.1);border:3px solid rgba(255,255,255,0.2);border-radius:30px;padding:20px 25px;color:var(--text);font-size:18px;outline:none;height:70px;font-family:'Poppins',sans-serif;transition:all 0.5s ease;}
+#chatInput:focus{border-color:var(--accent);background:rgba(255,255,255,0.15);box-shadow:0 0 30px rgba(var(--accent-rgb),0.3);}
+#chatInput::placeholder{color:rgba(255,255,255,0.6);font-size:18px;}
+#sendMessage{background:linear-gradient(135deg,var(--accent),var(--accent-2));border:none;border-radius:50%;width:70px;height:70px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all 0.3s ease;box-shadow:0 10px 30px rgba(var(--accent-rgb),0.4);border:3px solid rgba(255,255,255,0.3);}
+#sendMessage:hover{transform:scale(1.15) rotate(15deg);box-shadow:0 15px 40px rgba(var(--accent-rgb),0.6);}
+#sendMessage i{color:white;font-size:26px;}
+.typing-indicator{display:flex;align-items:center;gap:15px;padding:20px 25px;color:rgba(255,255,255,0.9);font-size:16px;background:rgba(255,255,255,0.08);border-radius:25px;border:2px solid rgba(255,255,255,0.1);max-width:220px;margin:10px 0;font-weight:500;}
+.typing-dots{display:flex;gap:6px;}
+.typing-dot{width:12px;height:12px;background:var(--accent);border-radius:50%;animation:typing 1.4s infinite;box-shadow:0 0 10px var(--accent);transition:all 0.5s ease;}
+.typing-dot:nth-child(2){animation-delay:0.2s;}
+.typing-dot:nth-child(3){animation-delay:0.4s;}
+@keyframes typing{0%,60%,100%{transform:translateY(0);opacity:0.4;}30%{transform:translateY(-15px);opacity:1;}}
+.message-content ul{margin:15px 0;padding-left:30px;}
+.message-content li{margin-bottom:10px;font-size:18px;line-height:1.6;}
+.message-content code{background:rgba(var(--accent-rgb),0.3);padding:6px 12px;border-radius:8px;font-family:'Courier New',monospace;color:var(--accent);font-size:16px;border:1px solid rgba(var(--accent-rgb),0.5);font-weight:600;transition:all 0.5s ease;}
+.message-content strong{color:var(--text);font-weight:700;}
+.chat-messages::-webkit-scrollbar{width:12px;}
+.chat-messages::-webkit-scrollbar-track{background:rgba(255,255,255,0.05);border-radius:6px;}
+.chat-messages::-webkit-scrollbar-thumb{background:linear-gradient(135deg,var(--accent),var(--accent-2));border-radius:6px;border:2px solid rgba(255,255,255,0.1);}
+.chat-messages::-webkit-scrollbar-thumb:hover{background:linear-gradient(135deg,var(--accent-2),var(--accent-3));}
+.overlay{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.8);z-index:9999;display:none;backdrop-filter:blur(5px);}
+.overlay.active{display:block;animation:overlayAppear 0.3s ease;}
+@keyframes overlayAppear{from{opacity:0;}to{opacity:1;}}
+@media (max-width:768px){.chat-bot-window{width:95vw;height:90vh;border-radius:20px;}.chat-header{padding:20px;min-height:100px;}.bot-avatar{width:60px;height:60px;}.bot-avatar i{font-size:28px;}.bot-info h3{font-size:24px;}.status{font-size:16px;}.header-btn,.close-btn{width:50px;height:50px;font-size:20px;}.chat-messages{padding:20px;gap:20px;}.message-content{padding:20px 25px;font-size:16px;}.message-content p{font-size:16px;}.server-grid{grid-template-columns:1fr;}.chat-input-container{padding:20px;min-height:100px;}#chatInput{height:60px;font-size:16px;padding:15px 20px;}#sendMessage{width:60px;height:60px;}#sendMessage i{font-size:22px;}}
+@media (max-width:480px){.bot-button{width:80px;height:80px;bottom:20px;right:20px;}.bot-button i{font-size:32px;}.chat-bot-window{width:98vw;height:95vh;border-radius:15px;}.chat-header{padding:15px;min-height:80px;gap:15px;}.bot-avatar{width:50px;height:50px;}.bot-avatar i{font-size:24px;}.bot-info h3{font-size:20px;}.status{font-size:14px;}.chat-controls{gap:10px;}.header-btn,.close-btn{width:45px;height:45px;font-size:18px;}}
+.settings-window{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);width:500px;max-width:90vw;height:600px;max-height:80vh;background:var(--card-bg);border-radius:var(--radius);box-shadow:0 20px 60px rgba(0,0,0,0.5);z-index:10003;display:none;flex-direction:column;backdrop-filter:blur(20px);border:2px solid rgba(var(--accent-rgb),0.3);overflow:hidden;transition:all 0.5s ease;}
+.settings-window.active{display:flex;animation:slideUp 0.3s ease;}
+.settings-header{background:linear-gradient(90deg,var(--accent),var(--accent-2));padding:25px;display:flex;align-items:center;justify-content:space-between;border-bottom:2px solid rgba(255,255,255,0.2);transition:all 0.5s ease;}
+.settings-header h2{margin:0;color:white;font-size:24px;display:flex;align-items:center;gap:10px;transition:all 0.5s ease;}
+.settings-content{flex:1;padding:25px;overflow-y:auto;display:flex;flex-direction:column;gap:30px;}
+.settings-section{background:rgba(0,0,0,0.2);border-radius:15px;padding:20px;border:1px solid rgba(255,255,255,0.1);transition:all 0.5s ease;}
+.settings-section h3{margin:0 0 20px 0;color:var(--accent);font-size:18px;display:flex;align-items:center;gap:10px;border-bottom:1px solid rgba(255,255,255,0.1);padding-bottom:10px;transition:all 0.5s ease;}
+.setting-item{display:flex;align-items:center;justify-content:space-between;padding:15px 0;border-bottom:1px solid rgba(255,255,255,0.05);transition:all 0.5s ease;}
+.setting-item:last-child{border-bottom:none;}
+.setting-info{flex:1;}
+.setting-label{display:block;color:var(--text);font-weight:600;margin-bottom:5px;font-size:14px;transition:all 0.5s ease;}
+.setting-description{display:block;color:rgba(255,255,255,0.6);font-size:12px;}
+.toggle-switch{position:relative;display:inline-block;width:60px;height:30px;}
+.toggle-switch input{opacity:0;width:0;height:0;}
+.slider{position:absolute;cursor:pointer;top:0;left:0;right:0;bottom:0;background:rgba(255,255,255,0.1);transition:.4s;border-radius:34px;border:2px solid rgba(255,255,255,0.2);}
+.slider:before{position:absolute;content:"";height:22px;width:22px;left:4px;bottom:3px;background:rgba(255,255,255,0.8);transition:.4s;border-radius:50%;}
+input:checked+.slider{background:linear-gradient(135deg,var(--accent),var(--accent-2));border-color:var(--accent);}
+input:checked+.slider:before{transform:translateX(28px);background:white;}
+.volume-controls{margin-top:20px;padding-top:20px;border-top:1px solid rgba(255,255,255,0.1);}
+.volume-item{display:flex;align-items:center;justify-content:space-between;margin-bottom:15px;gap:15px;}
+.volume-item:last-child{margin-bottom:0;}
+.volume-item span:first-child{color:var(--text);font-size:14px;min-width:100px;transition:all 0.5s ease;}
+.volume-slider{flex:1;height:6px;background:rgba(255,255,255,0.1);border-radius:3px;outline:none;-webkit-appearance:none;}
+.volume-slider::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;background:var(--accent);border-radius:50%;cursor:pointer;border:2px solid white;}
+.volume-slider::-moz-range-thumb{width:18px;height:18px;background:var(--accent);border-radius:50%;cursor:pointer;border:2px solid white;}
+#musicVolumeValue,#effectsVolumeValue{color:var(--accent);font-weight:600;min-width:40px;text-align:right;font-size:14px;transition:all 0.5s ease;}
+.settings-buttons{display:flex;gap:15px;justify-content:flex-end;margin-top:auto;padding-top:20px;border-top:1px solid rgba(255,255,255,0.1);}
+.settings-btn{padding:12px 24px;border-radius:25px;border:none;font-weight:600;cursor:pointer;transition:all 0.3s ease;display:flex;align-items:center;gap:8px;font-size:14px;}
+.btn-primary{background:linear-gradient(135deg,var(--accent),var(--accent-2));color:white;}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(var(--accent-rgb),0.3);}
+.btn-secondary{background:rgba(255,255,255,0.1);color:var(--text);border:1px solid rgba(255,255,255,0.2);}
+.btn-secondary:hover{background:rgba(255,255,255,0.15);transform:translateY(-2px);}
+.music-player{position:fixed;bottom:30px;left:30px;display:flex;align-items:center;gap:15px;background:var(--card-bg);padding:15px 20px;border-radius:50px;box-shadow:0 10px 30px rgba(0,0,0,0.3);z-index:999;backdrop-filter:blur(10px);border:1px solid rgba(var(--accent-rgb),0.2);transition:all 0.5s ease;}
+.music-toggle{width:50px;height:50px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent-2));border:none;color:white;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all 0.3s ease;font-size:20px;}
+.music-toggle:hover{transform:scale(1.1) rotate(15deg);box-shadow:0 8px 20px rgba(var(--accent-rgb),0.4);}
+.music-toggle.playing{animation:pulse 2s infinite;}
+.music-info{color:var(--text);font-size:14px;opacity:0.9;transition:all 0.5s ease;}
+.overlay-settings{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.7);z-index:10002;display:none;backdrop-filter:blur(5px);}
+.overlay-settings.active{display:block;animation:overlayAppear 0.3s ease;}
+.setting-notification{position:fixed;top:20px;right:20px;background:var(--card-bg);padding:15px 20px;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,0.3);border-left:4px solid var(--accent);z-index:10004;transform:translateX(400px);transition:transform 0.3s ease;backdrop-filter:blur(10px);}
+.setting-notification.show{transform:translateX(0);}
+.setting-notification.success{border-left-color:var(--accent);}
+.setting-notification.error{border-left-color:#f44336;}
+.color-themes{display:flex;gap:12px;margin-top:10px;}
+.color-theme{width:40px;height:40px;border-radius:50%;cursor:pointer;transition:all 0.3s ease;border:3px solid transparent;box-shadow:0 4px 15px rgba(0,0,0,0.3);}
+.color-theme:hover{transform:scale(1.15);box-shadow:0 6px 20px rgba(0,0,0,0.4);}
+.color-theme.active{border-color:white;transform:scale(1.2);box-shadow:0 0 20px rgba(255,255,255,0.5);}
+.color-theme.red-dark{background:linear-gradient(135deg,#d80000,#e44848);}
+.color-theme.cyber{background:linear-gradient(135deg,#00f3ff,#0080ff);}
+.color-theme.matrix{background:linear-gradient(135deg,#00ff00,#00cc00);}
+@media (max-width:768px){.settings-window{width:95vw;height:85vh;}.settings-header{padding:20px;}.settings-content{padding:20px;gap:20px;}.setting-item{flex-direction:column;align-items:flex-start;gap:15px;}.settings-buttons{flex-direction:column;}.music-player{bottom:20px;left:20px;right:20px;justify-content:center;}.music-info{display:none;}}
+@media (max-width:480px){.settings-window{width:98vw;height:90vh;}.settings-header h2{font-size:20px;}.volume-item{flex-direction:column;align-items:flex-start;gap:10px;}.volume-slider{width:100%;}.color-themes{justify-content:center;}}
+#logos{border-radius:12px;border:2px solid var(--accent);}
+.fullscreen-modal{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.95);z-index:100000;backdrop-filter:blur(10px);animation:modalFadeIn 0.3s ease;}
+.fullscreen-modal.active{display:flex;align-items:center;justify-content:center;}
+@keyframes modalFadeIn{from{opacity:0;}to{opacity:1;}}
+.modal-content{position:relative;max-width:90vw;max-height:90vh;display:flex;flex-direction:column;align-items:center;}
+#fullscreenImage{max-width:100%;max-height:70vh;border-radius:12px;box-shadow:0 20px 60px rgba(0,0,0,0.8);transition:transform 0.3s ease;cursor:zoom-in;}
+#fullscreenImage.zoomed{cursor:zoom-out;transform:scale(1.5);}
+.close-modal{position:absolute;top:-40px;right:0;color:white;font-size:40px;cursor:pointer;transition:color 0.3s ease;}
+.close-modal:hover{color:var(--accent);}
+.image-info{margin-top:20px;text-align:center;color:white;max-width:800px;}
+.modal-controls{display:flex;gap:15px;margin-top:25px;}
+.modal-btn{width:50px;height:50px;border-radius:50%;background:rgba(255,255,255,0.1);border:2px solid var(--accent);color:white;cursor:pointer;transition:all 0.3s ease;display:flex;align-items:center;justify-content:center;font-size:18px;}
+.modal-btn:hover{background:var(--accent);transform:scale(1.1);}
+.gallery-item .fullscreen-btn{position:absolute;top:10px;right:10px;background:rgba(0,0,0,0.7);color:white;border:none;border-radius:50%;width:40px;height:40px;display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:0;transition:opacity 0.3s ease;}
+.gallery-item:hover .fullscreen-btn{opacity:1;}
+.page-transition{position:fixed;top:0;left:0;width:100%;height:100%;background:linear-gradient(135deg,var(--accent),var(--accent-2));z-index:100001;transform:translateY(100%);pointer-events:none;}
+.page-transition.active{animation:slideUp 0.6s cubic-bezier(0.86,0,0.07,1) forwards;}
+@keyframes slideUp{0%{transform:translateY(100%);}50%{transform:translateY(0);}100%{transform:translateY(-100%);}}
+.section-container{opacity:0;transform:translateY(30px);transition:opacity 0.5s ease,transform 0.5s ease;}
+.section-container.active{opacity:1;transform:translateY(0);}
+.slide-in-left{animation:slideInLeft 0.8s ease-out;}
+.slide-in-right{animation:slideInRight 0.8s ease-out;}
+.fade-in-up{animation:fadeInUp 0.8s ease-out;}
+.zoom-in{animation:zoomIn 0.8s ease-out;}
+@keyframes slideInLeft{from{opacity:0;transform:translateX(-100px);}to{opacity:1;transform:translateX(0);}}
+@keyframes slideInRight{from{opacity:0;transform:translateX(100px);}to{opacity:1;transform:translateX(0);}}
+@keyframes fadeInUp{from{opacity:0;transform:translateY(50px);}to{opacity:1;transform:translateY(0);}}
+@keyframes zoomIn{from{opacity:0;transform:scale(0.9);}to{opacity:1;transform:scale(1);}}
+.server-actions{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap;}
+.server-action-btn{flex:1;padding:10px 15px;border-radius:8px;border:none;cursor:pointer;font-weight:600;display:flex;align-items:center;justify-content:center;gap:8px;transition:all 0.3s ease;min-width:140px;font-size:14px;}
+.copy-ip{background:linear-gradient(135deg,var(--accent),var(--accent-2));color:white;}
+.quick-connect{background:rgba(var(--accent-rgb),0.1);color:var(--accent);border:2px solid var(--accent);}
+.server-action-btn:hover{transform:translateY(-3px);box-shadow:0 10px 20px rgba(var(--accent-rgb),0.3);}
+.copy-ip:hover{background:linear-gradient(135deg,var(--accent-2),var(--accent-3));}
+.quick-connect:hover{background:rgba(var(--accent-rgb),0.2);}
+.copy-notification{position:fixed;bottom:100px;right:30px;background:linear-gradient(135deg,var(--accent),var(--accent-2));color:white;padding:15px 25px;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,0.3);z-index:1000;transform:translateX(400px);transition:transform 0.3s ease;display:flex;align-items:center;gap:10px;}
+.copy-notification.show{transform:translateX(0);}
+.navigation-loader{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.95);z-index:100002;display:none;flex-direction:column;align-items:center;justify-content:center;backdrop-filter:blur(20px);}
+.navigation-loader.active{display:flex;animation:fadeIn 0.3s ease;}
+.loader-spinner{width:80px;height:80px;border:8px solid rgba(255,255,255,0.1);border-top:8px solid var(--accent);border-radius:50%;animation:spin 1.5s linear infinite;margin-bottom:30px;}
+.loader-text{color:var(--accent);font-size:24px;font-weight:700;text-align:center;margin-bottom:20px;animation:pulse 2s infinite;}
+.loader-progress{width:300px;height:4px;background:rgba(255,255,255,0.1);border-radius:2px;overflow:hidden;}
+.loader-progress-bar{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent-2));width:0%;transition:width 0.3s ease;}
+.loader-subtitle{color:rgba(255,255,255,0.7);font-size:16px;margin-top:20px;}
+@keyframes spin{0%{transform:rotate(0deg);}100%{transform:rotate(360deg);}}
+@keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
+.music-advanced{position:fixed;bottom:120px;left:30px;display:none;flex-direction:column;gap:15px;background:var(--card-bg);padding:20px;border-radius:20px;box-shadow:0 15px 40px rgba(0,0,0,0.4);z-index:998;backdrop-filter:blur(20px);border:1px solid rgba(var(--accent-rgb),0.2);transition:all 0.5s ease;}
+.music-advanced.active{display:flex;animation:slideUp 0.5s ease;}
+.music-advanced-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px;}
+.music-advanced-header h3{color:var(--accent);font-size:18px;margin:0;}
+.close-music-advanced{background:none;border:none;color:var(--text);font-size:20px;cursor:pointer;transition:color 0.3s ease;}
+.close-music-advanced:hover{color:var(--accent);}
+.music-advanced-controls{display:flex;gap:10px;flex-wrap:wrap;}
+.music-advanced-btn{flex:1;min-width:100px;padding:12px 15px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:10px;color:var(--text);cursor:pointer;transition:all 0.3s ease;display:flex;align-items:center;justify-content:center;gap:8px;}
+.music-advanced-btn:hover{background:rgba(var(--accent-rgb),0.1);transform:translateY(-2px);}
+.music-advanced-btn.active{background:rgba(var(--accent-rgb),0.2);border-color:var(--accent);}
+.music-advanced-volume{display:flex;align-items:center;gap:15px;margin-top:15px;}
+.music-advanced-volume span{color:var(--text);font-size:14px;min-width:60px;}
+.color-picker-container{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background:var(--card-bg);border-radius:20px;padding:30px;box-shadow:0 25px 60px rgba(0,0,0,0.6);z-index:10005;display:none;flex-direction:column;gap:25px;backdrop-filter:blur(20px);border:2px solid rgba(var(--accent-rgb),0.3);width:400px;max-width:90vw;}
+.color-picker-container.active{display:flex;animation:modalFadeIn 0.3s ease;}
+.color-picker-header{display:flex;justify-content:space-between;align-items:center;}
+.color-picker-header h3{color:var(--accent);font-size:22px;margin:0;}
+.close-color-picker{background:none;border:none;color:var(--text);font-size:24px;cursor:pointer;transition:color 0.3s ease;}
+.close-color-picker:hover{color:var(--accent);}
+.color-input-container{display:flex;gap:15px;align-items:center;}
+#customColorInput{width:60px;height:60px;border:none;background:none;cursor:pointer;border-radius:12px;overflow:hidden;}
+#customColorInput::-webkit-color-swatch{border:none;border-radius:10px;}
+#customColorInput::-moz-color-swatch{border:none;border-radius:10px;}
+.color-input-label{color:var(--text);font-size:16px;flex:1;}
+.color-presets{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;}
+.color-preset{width:45px;height:45px;border-radius:50%;cursor:pointer;transition:all 0.3s ease;border:3px solid transparent;}
+.color-preset:hover{transform:scale(1.15);}
+.color-preset.active{border-color:white;transform:scale(1.2);box-shadow:0 0 20px white;}
+.color-apply-btn{padding:15px;background:linear-gradient(135deg,var(--accent),var(--accent-2));color:white;border:none;border-radius:12px;font-weight:700;cursor:pointer;transition:all 0.3s ease;display:flex;align-items:center;justify-content:center;gap:10px;}
+.color-apply-btn:hover{transform:translateY(-3px);box-shadow:0 10px 25px rgba(var(--accent-rgb),0.4);}
+.music-controls{display:flex;align-items:center;gap:10px;}
+.music-btn{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,0.1);border:none;color:var(--text);cursor:pointer;transition:all 0.3s ease;display:flex;align-items:center;justify-content:center;font-size:16px;}
+.music-btn:hover{background:rgba(var(--accent-rgb),0.3);transform:scale(1.1);}
+.music-volume-controls{display:flex;align-items:center;gap:8px;}
+.music-volume-btn{width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,0.1);border:none;color:var(--text);cursor:pointer;transition:all 0.3s ease;display:flex;align-items:center;justify-content:center;font-size:14px;}
+.music-volume-btn:hover{background:rgba(var(--accent-rgb),0.3);transform:scale(1.1);}
+.music-volume-slider{width:80px;height:4px;background:rgba(255,255,255,0.1);border-radius:2px;outline:none;-webkit-appearance:none;}
+.music-volume-slider::-webkit-slider-thumb{-webkit-appearance:none;width:12px;height:12px;background:var(--accent);border-radius:50%;cursor:pointer;}
+.theme-buttons{display:flex;gap:10px;margin-top:10px;}
+.theme-btn{padding:12px 20px;border-radius:10px;border:2px solid var(--accent);background:rgba(var(--accent-rgb),0.1);color:var(--text);cursor:pointer;transition:all 0.3s ease;display:flex;align-items:center;gap:8px;font-weight:600;flex:1;}
+.theme-btn:hover{background:rgba(var(--accent-rgb),0.2);transform:translateY(-3px);}
+.theme-btn.active{background:var(--accent);color:white;}
+.theme-btn i{font-size:18px;}
+.cyber-bg{position:fixed;top:0;left:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:0.1;background:linear-gradient(90deg,transparent 1px,var(--accent) 1px,transparent 2px),linear-gradient(0deg,transparent 1px,var(--accent) 1px,transparent 2px);background-size:50px 50px;}
+.matrix-bg{position:fixed;top:0;left:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:0.1;background:linear-gradient(0deg,transparent 1px,var(--accent) 1px,transparent 2px);background-size:100% 3px;animation:matrixFall 20s linear infinite;}
+@keyframes matrixFall{0%{background-position:0 0;}100%{background-position:0 100%;}}
+.amethyst-bg{position:fixed;top:0;left:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:0.1;background:radial-gradient(circle at 20% 80%,var(--accent) 0%,transparent 50%),radial-gradient(circle at 80% 20%,var(--accent-2) 0%,transparent 50%);}
+.sunset-bg{position:fixed;top:0;left:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:0.1;background:linear-gradient(45deg,var(--accent) 0%,var(--accent-2) 50%,var(--accent-3) 100%);}
+/* تأثيرات خاصة لكل ثيم */
+.theme-cyber .main-hero h1{text-shadow:0 0 20px var(--accent),0 0 40px var(--accent);animation:cyberPulse 2s infinite;}
+@keyframes cyberPulse{0%,100%{filter:drop-shadow(0 0 10px var(--accent));}50%{filter:drop-shadow(0 0 30px var(--accent));}}
+.theme-cyber .feature-card,.theme-cyber .server-card{border:2px solid var(--accent);box-shadow:0 0 20px rgba(0,243,255,0.3);}
+.theme-cyber .btn{box-shadow:0 0 20px var(--accent);}
+.theme-cyber nav a{border:1px solid var(--accent);}
+.theme-matrix .main-hero h1{font-family:'Courier New',monospace;animation:matrixFlicker 0.1s infinite;}
+@keyframes matrixFlicker{0%,100%{opacity:1;}50%{opacity:0.7;}}
+.theme-matrix .feature-card,.theme-matrix .server-card{background:rgba(0,30,0,0.3);border:1px solid var(--accent);}
+.theme-matrix .btn{background:linear-gradient(90deg,#00ff00,#009900);}
+.theme-matrix nav a{font-family:'Courier New',monospace;background:rgba(0,20,0,0.3);}
+.theme-amethyst .main-hero h1{animation:amethystGlow 3s infinite alternate;}
+@keyframes amethystGlow{0%{filter:drop-shadow(0 0 10px var(--accent));}100%{filter:drop-shadow(0 0 30px var(--accent-2));}}
+.theme-amethyst .feature-card,.theme-amethyst .server-card{background:rgba(157,0,255,0.05);border:2px solid rgba(157,0,255,0.3);box-shadow:0 0 25px rgba(157,0,255,0.2);}
+.theme-amethyst .btn{background:linear-gradient(90deg,#9d00ff,#cc66ff);}
+.theme-amethyst nav a{background:rgba(157,0,255,0.1);}
+.theme-sunset .main-hero h1{animation:sunsetGlow 3s infinite alternate;}
+@keyframes sunsetGlow{0%{filter:drop-shadow(0 0 10px #ff6600);}100%{filter:drop-shadow(0 0 30px #ff9933);}}
+.theme-sunset .feature-card,.theme-sunset .server-card{background:rgba(255,102,0,0.05);border:2px solid rgba(255,102,0,0.3);box-shadow:0 0 25px rgba(255,102,0,0.2);}
+.theme-sunset .btn{background:linear-gradient(90deg,#ff6600,#ff9933);}
+.theme-sunset nav a{background:rgba(255,102,0,0.1);}
+</style>
+</head>
+<body>
+<div class="scene" aria-hidden="true">
+<div class="wave"></div>
+<div class="wave w2"></div>
+<div class="flames"></div>
+<div class="particles"></div>
+<div class="cyber-bg" id="cyberBg" style="display:none;"></div>
+<div class="matrix-bg" id="matrixBg" style="display:none;"></div>
+<div class="amethyst-bg" id="amethystBg" style="display:none;"></div>
+<div class="sunset-bg" id="sunsetBg" style="display:none;"></div>
+</div>
+<header>
+<div class="brand" role="banner">
+<div class="wing-layer" aria-hidden="true">
+<svg viewBox="0 0 400 120" width="100%" height="100%">
+<g class="wing" fill="none" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+<path d="M20 80 C80 10,140 10,200 60 C260 110,340 110,380 70" opacity="0.15"></path>
+<path d="M20 88 C80 18,140 18,200 68 C260 118,340 118,380 78" opacity="0.10"></path>
+</g>
+</svg>
+</div>
+<div class="logo">
+<img src="hellqueen'z.png" id="logos" class="fas fa-crown" style="color:#fff">
+</div>
+<div>
+<h1 class="header-titlee">Hell Queen'z</h1>
+<div style="font-size:12px;color:var(--text);opacity:0.9">Gaming Community - Hellish Experience</div>
+</div>
+</div>
+<nav role="navigation" aria-label="main">
+<a href="#" data-link="home" class="active">Home</a>
+<a href="#" data-link="story-rules">Story & Rules</a>
+<a href="#" data-link="support">Support</a>
+<a href="#" data-link="gallery">Gallery</a>
+<a href="#" data-link="gallery-panel">Gallery Panel</a>
+<a href="#" data-link="servers">Servers</a>
+<a href="#" data-link="clips">Clips & Videos</a>
+</nav>
+<div class="controls">
+<button class="icon-btn" id="open-settings" aria-label="Open settings">
+<i class="fa-solid fa-gear" style="color:var(--accent)"></i>
+</button>
+<button class="icon-btn" id="sound-toggle" aria-label="Toggle sound">
+<i class="fa-solid fa-volume-high" id="soundIco" style="color:var(--accent)"></i>
+</button>
+<button class="icon-btn" id="theme-toggle" aria-label="Change theme">
+<i class="fa-solid fa-palette" style="color:var(--accent)"></i>
+</button>
+<div class="mobile-menu-toggle" id="mobileMenuToggle">
+<span></span>
+<span></span>
+<span></span>
+</div>
+</div>
+</header>
+<div class="theme-selector" id="themeSelector" style="display:none;position:fixed;top:100px;right:20px;background:var(--card-bg);padding:20px;border-radius:var(--radius);z-index:10006;backdrop-filter:blur(20px);border:2px solid var(--accent);box-shadow:var(--soft-shadow);">
+<h3 style="margin-bottom:15px;color:var(--accent);"><i class="fas fa-palette"></i> Select Theme</h3>
+<div class="theme-buttons">
+<button class="theme-btn active" data-theme="default">
+<i class="fas fa-fire"></i> Hellish Red
+</button>
+<button class="theme-btn" data-theme="cyber">
+<i class="fas fa-robot"></i> Cyber Blue
+</button>
+<button class="theme-btn" data-theme="matrix">
+<i class="fas fa-code"></i> Neon Matrix
+</button>
+<button class="theme-btn" data-theme="amethyst">
+<i class="fas fa-gem"></i> Amethyst Purple
+</button>
+<button class="theme-btn" data-theme="sunset">
+<i class="fas fa-sun"></i> Sunset Orange
+</button>
+</div>
+</div>
+<div class="navigation-loader" id="navigationLoader">
+<div class="loader-spinner"></div>
+<div class="loader-text">PREPARING HELLISH EXPERIENCE</div>
+<div class="loader-progress">
+<div class="loader-progress-bar" id="loaderProgressBar"></div>
+</div>
+<div class="loader-subtitle">Loading <span id="loaderPageName">Home</span>...</div>
+</div>
+<section class="main-hero" id="mainHero">
+<div class="main-hero-bg"></div>
+<div class="main-hero-content">
+<h1>HELL QUEEN'Z</h1>
+<p>Welcome to the hqz gaming community</p>
+<div class="cta-row" style="justify-content: center;">
+<button class="btn" id="exploreCommunity"><i class="fa-solid fa-fire" style="margin-right:8px"></i>Explore Our Community</button>
+<button class="btn ghost" id="joinNow"><i class="fab fa-discord" style="margin-right:8px"></i>Join Now</button>
+</div>
+</div>
+</section>
+<section class="story-rules-section" id="storyRulesPage" style="display:none;">
+<h2 class="section-title">Our Story & Rules</h2>
+<div class="story-rules-grid">
+<div class="story-card lazy-fade-in">
+<h3>Our HQZ Story</h3>
+<p>Hell Queen'z was born from the fiery depths of gaming passion in 2020. What started as a small group of dedicated gamers has evolved into one of the most feared and respected gaming communities in the online world.</p>
+<p>Our founders, known only as the "Infernal Council," established this community with one goal: to create a haven for elite gamers who refuse to settle for mediocrity. We believe in pushing boundaries, breaking limits, and dominating every game we touch.</p>
+<p>Over the years, we've expanded from a single Minecraft server to a multi-game empire with thousands of members worldwide. Our community thrives on competition, camaraderie, and the relentless pursuit of gaming excellence.</p>
+<p>Today, Hell Queen'z stands as a testament to what dedicated gamers can achieve when they unite under a common banner of excellence and hellish determination.</p>
+</div>
+<div class="rules-card lazy-fade-in">
+<h3>Community Rules</h3>
+<p>To maintain our hellish standards, all members must adhere to these rules:</p>
+<ul class="rules-list">
+<li><strong>Respect is Mandatory:</strong> Treat all members with respect, regardless of skill level or background.</li>
+<li><strong>No Toxicity:</strong> We're competitive, not toxic. Keep trash talk friendly and good-natured.</li>
+<li><strong>Active Participation:</strong> Stay active in both games and community discussions.</li>
+<li><strong>Skill Development:</strong> Always strive to improve your gameplay and help others do the same.</li>
+<li><strong>Content Sharing:</strong> Share your epic moments, strategies, and discoveries with the community.</li>
+<li><strong>Server Etiquette:</strong> Follow specific server rules and respect server administrators.</li>
+<li><strong>No Cheating:</strong> Zero tolerance for hacks, exploits, or any form of cheating.</li>
+<li><strong>Community Events:</strong> Participate in tournaments, contests, and community events when possible.</li>
+<li><strong>Confidentiality:</strong> Do not share private community information with outsiders.</li>
+<li><strong>Have Fun:</strong> Remember why we're here - to enjoy gaming at the highest level!</li>
+</ul>
+</div>
+</div>
+</section>
+<section class="support-section" id="supportPage" style="display:none;">
+<h2 class="section-title">Support & Guidelines</h2>
+<div class="support-grid">
+<div class="support-rules lazy-fade-in">
+<h3>Support Guidelines</h3>
+<p>To ensure everyone has the best experience in our community, please follow these support guidelines:</p>
+<ul class="rules-list">
+<li><strong>Be Specific:</strong> When asking for help, provide detailed information about your issue.</li>
+<li><strong>Check Documentation First:</strong> Many common questions are answered in our community guides.</li>
+<li><strong>Use Appropriate Channels:</strong> Post technical issues in #tech-support, game questions in relevant game channels.</li>
+<li><strong>Be Patient:</strong> Our support team are volunteers - they'll help you as soon as possible.</li>
+<li><strong>Follow Instructions:</strong> If support gives you steps to follow, complete them before asking for more help.</li>
+<li><strong>No Spamming:</strong> Don't repeatedly ask the same question or ping multiple staff members.</li>
+<li><strong>Respect Support Decisions:</strong> Final decisions from the support team are not negotiable.</li>
+<li><strong>Report Bugs Properly:</strong> Use the bug-report format when reporting game or server issues.</li>
+<li><strong>Emergency Protocol:</strong> For urgent server issues, use the @emergency tag sparingly.</li>
+<li><strong>Positive Attitude:</strong> Maintain a positive and cooperative attitude when receiving support.</li>
+</ul>
+</div>
+<div class="support-discord lazy-fade-in">
+<div class="discord-icon">
+<i class="fab fa-discord"></i>
+</div>
+<h3>Join Our Discord</h3>
+<p>Get instant support, connect with other members, and stay updated with all community events through our Discord server.</p>
+<button class="btn discord-btn" id="joinDiscordBtn"><i class="fab fa-discord" style="margin-right:8px"></i>Join Discord Now</button>
+</div>
+</div>
+</section>
+<section class="gallery-section" id="galleryPage" style="display:none;">
+<h2 class="section-title">HEll Gallery</h2>
+<div class="gallery-grid">
+<div class="gallery-item lazy-fade-in">
+<img src="images/run.jpg" alt="Gaming setup">
+<div class="gallery-tag">Bomb Squad</div>
+</div>
+<div class="gallery-item lazy-fade-in">
+<img src="images/run2.jpg" alt="Gaming tournament">
+<div class="gallery-tag">Bomb Squad</div>
+</div>
+<div class="gallery-item lazy-fade-in">
+<img src="images/Glow of ONEPIECE's Countdown.png" alt="Gaming team">
+<div class="gallery-tag">Bomb Squad</div>
+</div>
+<div class="gallery-item lazy-fade-in">
+<img src="images/run3.jpg" alt="Gaming event">
+<div class="gallery-tag">Bomb Squad</div>
+</div>
+<div class="gallery-item lazy-fade-in">
+<img src="images/bombsquad icon.webp" alt="Coding session">
+<div class="gallery-tag">Bomb Squad</div>
+</div>
+<div class="gallery-item lazy-fade-in">
+<img src="images/BS LINE.png" alt="Victory celebration">
+<div class="gallery-tag">Bomb Squad</div>
+</div>
+<div class="gallery-item lazy-fade-in">
+<img src="images/BS LINE.png" alt="Victory celebration">
+<div class="gallery-tag">Bomb Squad</div>
+</div>
+<div class="gallery-item lazy-fade-in">
+<img src="images/run3.jpg" alt="Gaming event">
+<div class="gallery-tag">Bomb Squad</div>
+</div>
+</div>
+</section>
+<section class="gallery-panel-section" id="galleryPanelPage" style="display:none;">
+<h2 class="section-title">HEll Gallery</h2>
+<div class="gallery-panel">
+<div class="gallery-panel-slide active" style="background-image:url('images/run3.jpg')">
+<div class="gallery-panel-content">
+<h3 class="gallery-panel-title">Bomb Squad</h3>
+<p class="gallery-panel-description">Bomb Squad Game:Hell Queen'z Server for Epic Games And More..... Like Soccer,Smash,the Last one,and more more</p>
+</div>
+</div>
+<div class="gallery-panel-slide" style="background-image:url('images/run2.jpg')">
+<div class="gallery-panel-content">
+<h3 class="gallery-panel-title">Bomb Squad</h3>
+<p class="gallery-panel-description">Bomb Squad Game:Hell Queen'z Server for Epic Games And More..... Like Soccer,Smash,the Last one,and more more</p>
+</div>
+</div>
+<div class="gallery-panel-slide" style="background-image:url('images/run.jpg')">
+<div class="gallery-panel-content">
+<h3 class="gallery-panel-title">Bomb Squad</h3>
+<p class="gallery-panel-description">Bomb Squad Game:Hell Queen'z Server for Epic Games And More..... Like Soccer,Smash,the Last one,and more more</p>
+</div>
+</div>
+<div class="gallery-panel-slide" style="background-image:url('images/XD.jpg')">
+<div class="gallery-panel-content">
+<h3 class="gallery-panel-title">Bomb Squad</h3>
+<p class="gallery-panel-description">Bomb Squad Game:Hell Queen'z Server for Epic Games And More..... Like Soccer,Smash,the Last one,and more more</p>
+</div>
+</div>
+<div class="gallery-panel-arrows">
+<button class="gallery-panel-arrow gallery-panel-arrow-left"><i class="fas fa-chevron-left"></i></button>
+<button class="gallery-panel-arrow gallery-panel-arrow-right"><i class="fas fa-chevron-right"></i></button>
+</div>
+<div class="gallery-panel-indicators">
+<div class="gallery-panel-indicator active"></div>
+<div class="gallery-panel-indicator"></div>
+<div class="gallery-panel-indicator"></div>
+<div class="gallery-panel-indicator"></div>
+</div>
+</div>
+</section>
+<section class="servers-section" id="serversPage" style="display:none;">
+<h2 class="section-title">Our HQZ Servers</h2>
+<div class="servers-grid">
+<div class="server-card lazy-fade-in">
+<div class="server-image">
+<img src="screenshot (84).png" alt="Minecraft Server">
+</div>
+<div class="server-content">
+<h3>|Legend X Sam-[Epic Duel]|</h3>
+<p>Bomb Squad Game:Hell Queen'z Server for Epic Games And More..... Like Soccer,Smash,the Last one,and more more</p>
+<div class="server-info">
+<div class="server-info-item">
+<div class="server-info-label">Address</div>
+<div class="server-info-value">55.448.65.24</div>
+</div>
+<div class="server-info-item">
+<div class="server-info-label">Port</div>
+<div class="server-info-value">4455</div>
+</div>
+<div class="server-info-item">
+<div class="server-info-label">BCS</div>
+<div class="server-info-value">1.7.41</div>
+</div>
+</div>
+<div class="server-actions">
+<button class="server-action-btn copy-ip" data-ip="55.448.65.24" data-port="4455">
+<i class="fas fa-copy"></i>Copy IP:Port
+</button>
+<button class="server-action-btn quick-connect" data-ip="55.448.65.24" data-port="4455">
+<i class="fas fa-bolt"></i>Quick Connect
+</button>
+</div>
+<div class="server-owners">
+<h4>Owner & Editor</h4>
+<div class="owners-list">
+<span class="owner-tag">Habiba</span>
+</div>
+</div>
+</div>
+</div>
+<div class="server-card lazy-fade-in">
+<div class="server-image">
+<img src="screenshot (86).png" alt="Minecraft Server">
+</div>
+<div class="server-content">
+<h3>|Sara X Habiba-[Epic Duel]|</h3>
+<p>Bomb Squad Game:Hell Queen'z Server for Epic Games And More..... Like Soccer,Smash,the Last one,and more more</p>
+<div class="server-info">
+<div class="server-info-item">
+<div class="server-info-label">Address</div>
+<div class="server-info-value">55.448.65.24</div>
+</div>
+<div class="server-info-item">
+<div class="server-info-label">Port</div>
+<div class="server-info-value">4455</div>
+</div>
+<div class="server-info-item">
+<div class="server-info-label">Version</div>
+<div class="server-info-value">1.7.41</div>
+</div>
+</div>
+<div class="server-actions">
+<button class="server-action-btn copy-ip" data-ip="55.448.65.24" data-port="4455">
+<i class="fas fa-copy"></i>Copy IP:Port
+</button>
+<button class="server-action-btn quick-connect" data-ip="55.448.65.24" data-port="4455">
+<i class="fas fa-bolt"></i>Quick Connect
+</button>
+</div>
+<div class="server-owners">
+<h4>Server Owners</h4>
+<div class="owners-list">
+<span class="owner-tag">Habiba</span>
+<span class="owner-tag">Sara</span>
+</div>
+</div>
+</div>
+</div>
+<div class="server-card lazy-fade-in">
+<div class="server-image">
+<img src="screenshot (87).png" alt="Minecraft Server">
+</div>
+<div class="server-content">
+<h3>|Sam X Diyu-[Epic Smash]|</h3>
+<p>Bomb Squad Game:Hell Queen'z Server for Epic Games And More..... Like Soccer,Smash,the Last one,and more more</p>
+<div class="server-info">
+<div class="server-info-item">
+<div class="server-info-label">Address</div>
+<div class="server-info-value">55.448.65.24</div>
+</div>
+<div class="server-info-item">
+<div class="server-info-label">Port</div>
+<div class="server-info-value">4455</div>
+</div>
+<div class="server-info-item">
+<div class="server-info-label">Version</div>
+<div class="server-info-value">1.7.55</div>
+</div>
+</div>
+<div class="server-actions">
+<button class="server-action-btn copy-ip" data-ip="55.448.65.24" data-port="4455">
+<i class="fas fa-copy"></i>Copy IP:Port
+</button>
+<button class="server-action-btn quick-connect" data-ip="55.448.65.24" data-port="4455">
+<i class="fas fa-bolt"></i>Quick Connect
+</button>
+</div>
+<div class="server-owners">
+<h4>Server Owners</h4>
+<div class="owners-list">
+<span class="owner-tag">Sam</span>
+<span class="owner-tag">Diyu</span>
+</div>
+</div>
+</div>
+</div>
+<div class="server-card lazy-fade-in">
+<div class="server-image">
+<img src="screenshot (89).png" alt="Minecraft Server">
+</div>
+<div class="server-content">
+<h3>Hell Queen'z X||Sara Epic Teams||</h3>
+<p>Bomb Squad Game:Hell Queen'z Server for Epic Games And More..... Like Soccer,Smash,the Last one,and more more</p>
+<div class="server-info">
+<div class="server-info-item">
+<div class="server-info-label">Address</div>
+<div class="server-info-value">55.448.65.24</div>
+</div>
+<div class="server-info-item">
+<div class="server-info-label">Port</div>
+<div class="server-info-value">4455</div>
+</div>
+<div class="server-info-item">
+<div class="server-info-label">Version</div>
+<div class="server-info-value">1.7.55</div>
+</div>
+</div>
+<div class="server-actions">
+<button class="server-action-btn copy-ip" data-ip="55.448.65.24" data-port="4455">
+<i class="fas fa-copy"></i>Copy IP:Port
+</button>
+<button class="server-action-btn quick-connect" data-ip="55.448.65.24" data-port="4455">
+<i class="fas fa-bolt"></i>Quick Connect
+</button>
+</div>
+<div class="server-owners">
+<h4>Server Owners</h4>
+<div class="owners-list">
+<span class="owner-tag">Sara</span>
+</div>
+</div>
+</div>
+</div>
+<div class="server-card lazy-fade-in">
+<div class="server-image">
+<img src="screenshot (96).png" alt="Minecraft Server">
+</div>
+<div class="server-content">
+<h3>|Sam X Sara-[Epic Smash]|</h3>
+<p>Bomb Squad Game:Hell Queen'z Server for Epic Games And More..... Like Soccer,Smash,the Last one,and more more</p>
+<div class="server-info">
+<div class="server-info-item">
+<div class="server-info-label">Address</div>
+<div class="server-info-value">55.448.65.24</div>
+</div>
+<div class="server-info-item">
+<div class="server-info-label">Port</div>
+<div class="server-info-value">4455</div>
+</div>
+<div class="server-info-item">
+<div class="server-info-label">Version</div>
+<div class="server-info-value">1.7.55</div>
+</div>
+</div>
+<div class="server-actions">
+<button class="server-action-btn copy-ip" data-ip="55.448.65.24" data-port="4455">
+<i class="fas fa-copy"></i>Copy IP:Port
+</button>
+<button class="server-action-btn quick-connect" data-ip="55.448.65.24" data-port="4455">
+<i class="fas fa-bolt"></i>Quick Connect
+</button>
+</div>
+<div class="server-owners">
+<h4>Server Owners</h4>
+<div class="owners-list">
+<span class="owner-tag">Sam</span>
+<span class="owner-tag">Sara</span>
+</div>
+</div>
+</div>
+</div>
+<div class="server-card lazy-fade-in">
+<div class="server-image">
+<img src="screenshot (97).png" alt="Minecraft Server">
+</div>
+<div class="server-content">
+<h3>Hell Queen'z X||Habiba Epic Teams||</h3>
+<p>Bomb Squad Game:Hell Queen'z Server for Epic Games And More..... Like Soccer,Smash,the Last one,and more more</p>
+<div class="server-info">
+<div class="server-info-item">
+<div class="server-info-label">Address</div>
+<div class="server-info-value">55.448.65.24</div>
+</div>
+<div class="server-info-item">
+<div class="server-info-label">Port</div>
+<div class="server-info-value">4455</div>
+</div>
+<div class="server-info-item">
+<div class="server-info-label">Version</div>
+<div class="server-info-value">1.7.55</div>
+</div>
+</div>
+<div class="server-actions">
+<button class="server-action-btn copy-ip" data-ip="55.448.65.24" data-port="4455">
+<i class="fas fa-copy"></i>Copy IP:Port
+</button>
+<button class="server-action-btn quick-connect" data-ip="55.448.65.24" data-port="4455">
+<i class="fas fa-bolt"></i>Quick Connect
+</button>
+</div>
+<div class="server-owners">
+<h4>Server Owners</h4>
+<div class="owners-list">
+<span class="owner-tag">Habiba</span>
+<span class="owner-tag">Sara</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="clips-section" id="clipsPage" style="display:none;">
+<h2 class="section-title">Epic Clips & Videos</h2>
+<div class="clips-grid">
+<div class="clip-card lazy-fade-in">
+<div class="clip-video">
+<div style="width:100%;height:100%;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:flex;align-items:center;justify-content:center;color:white;font-size:1.5rem;">
+<i class="fas fa-play-circle" style="font-size:3rem;"></i>
+</div>
+</div>
+<div class="clip-content">
+<h3>1v5 Clutch Ace</h3>
+<p>Watch InfernoKing pull off an impossible 1v5 clutch in our weekly tournament finals.</p>
+<div class="clip-meta">
+<span>CS:GO</span>
+<span>2 days ago</span>
+</div>
+</div>
+</div>
+<div class="clip-card lazy-fade-in">
+<div class="clip-video">
+<div style="width:100%;height:100%;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:flex;align-items:center;justify-content:center;color:white;font-size:1.5rem;">
+<i class="fas fa-play-circle" style="font-size:3rem;"></i>
+</div>
+</div>
+<div class="clip-content">
+<h3>Bomb Squad Tournament</h3>
+<p>Highlights from our monthly Bomb Squad tournament with epic plays and clutch moments.</p>
+<div class="clip-meta">
+<span>Bomb Squad</span>
+<span>1 week ago</span>
+</div>
+</div>
+</div>
+<div class="clip-card lazy-fade-in">
+<div class="clip-video">
+<div style="width:100%;height:100%;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:flex;align-items:center;justify-content:center;color:white;font-size:1.5rem;">
+<i class="fas fa-play-circle" style="font-size:3rem;"></i>
+</div>
+</div>
+<div class="clip-content">
+<h3>Community Montage</h3>
+<p>Best moments from our community members across all games we play.</p>
+<div class="clip-meta">
+<span>Montage</span>
+<span>3 weeks ago</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<footer>
+<p>Hell Queen'z Gaming Community © 2024 - All rights reserved</p>
+<small>Crafted with <i class="fas fa-fire" style="color:var(--accent);"></i> by the Infernal Council</small>
+</footer>
+<div class="bot-button" id="botButton">
+<i class="fa-solid fa-robot"></i>
+</div>
+<div class="chat-bot-window" id="chatBotWindow">
+<div class="chat-header">
+<div class="bot-avatar">
+<i class="fa-solid fa-crown"></i>
+</div>
+<div class="bot-info">
+<h3>Inferno Bot</h3>
+<div class="status">Online • Ready to assist</div>
+</div>
+<div class="chat-controls">
+<button class="header-btn" id="botSettings">
+<i class="fa-solid fa-gear"></i>
+</button>
+<button class="header-btn" id="clearChat">
+<i class="fa-solid fa-trash"></i>
+</button>
+<button class="close-btn" id="closeChat">
+<i class="fa-solid fa-times"></i>
+</button>
+</div>
+</div>
+<div class="chat-container">
+<div class="chat-messages" id="chatMessages">
+<div class="message bot-message">
+<div class="message-content">
+<p>🔥 Welcome to Hell Queen'z! I'm Inferno Bot, your guide to our gaming community.</p>
+<p>How can I assist you today?</p>
+</div>
+<div class="message-time">Just now</div>
+</div>
+</div>
+<div class="chat-input-container">
+<input type="text" id="chatInput" placeholder="Type your message here...">
+<button id="sendMessage">
+<i class="fa-solid fa-paper-plane"></i>
+</button>
+</div>
+</div>
+</div>
+<div class="overlay" id="chatOverlay"></div>
+<div class="settings-window" id="settingsWindow">
+<div class="settings-header">
+<h2><i class="fas fa-cog"></i> Settings</h2>
+<button class="close-btn" id="closeSettings">
+<i class="fa-solid fa-times"></i>
+</button>
+</div>
+<div class="settings-content">
+<div class="settings-section">
+<h3><i class="fas fa-palette"></i> Appearance</h3>
+<div class="setting-item">
+<div class="setting-info">
+<span class="setting-label">Dark Mode</span>
+<span class="setting-description">Toggle between light and dark themes</span>
+</div>
+<label class="toggle-switch">
+<input type="checkbox" id="darkModeToggle" checked>
+<span class="slider"></span>
+</label>
+</div>
+<div class="setting-item">
+<div class="setting-info">
+<span class="setting-label">Theme Color</span>
+<span class="setting-description">Choose your preferred accent color</span>
+</div>
+<div class="color-picker-container" style="display: inline-block;">
+<button class="icon-btn" id="openColorPicker" style="width: 40px; height: 40px;">
+<i class="fas fa-fill-drip"></i>
+</button>
+</div>
+</div>
+<div class="setting-item">
+<div class="setting-info">
+<span class="setting-label">Animations</span>
+<span class="setting-description">Enable/disable page animations</span>
+</div>
+<label class="toggle-switch">
+<input type="checkbox" id="animationsToggle" checked>
+<span class="slider"></span>
+</label>
+</div>
+</div>
+<div class="settings-section">
+<h3><i class="fas fa-volume-high"></i> Audio</h3>
+<div class="volume-controls">
+<div class="volume-item">
+<span>Background Music</span>
+<input type="range" class="volume-slider" id="musicVolume" min="0" max="100" value="50">
+<span id="musicVolumeValue">50%</span>
+</div>
+<div class="volume-item">
+<span>Sound Effects</span>
+<input type="range" class="volume-slider" id="effectsVolume" min="0" max="100" value="70">
+<span id="effectsVolumeValue">70%</span>
+</div>
+</div>
+</div>
+<div class="settings-section">
+<h3><i class="fas fa-gamepad"></i> Gaming</h3>
+<div class="setting-item">
+<div class="setting-info">
+<span class="setting-label">Game Notifications</span>
+<span class="setting-description">Get notified about game events</span>
+</div>
+<label class="toggle-switch">
+<input type="checkbox" id="gameNotificationsToggle" checked>
+<span class="slider"></span>
+</label>
+</div>
+<div class="setting-item">
+<div class="setting-info">
+<span class="setting-label">Auto-connect Servers</span>
+<span class="setting-description">Automatically connect to recommended servers</span>
+</div>
+<label class="toggle-switch">
+<input type="checkbox" id="autoConnectToggle">
+<span class="slider"></span>
+</label>
+</div>
+</div>
+<div class="settings-buttons">
+<button class="settings-btn btn-secondary" id="resetSettings">
+<i class="fas fa-redo"></i> Reset to Default
+</button>
+<button class="settings-btn btn-primary" id="saveSettings">
+<i class="fas fa-save"></i> Save Changes
+</button>
+</div>
+</div>
+</div>
+<div class="overlay-settings" id="settingsOverlay"></div>
+<div class="music-player">
+<button class="music-toggle" id="musicToggle">
+<i class="fas fa-play" id="musicIcon"></i>
+</button>
+<div class="music-info">
+<span id="currentTrack">Hellfire Anthem</span>
+</div>
+<div class="music-controls">
+<button class="music-btn" id="prevTrack">
+<i class="fas fa-backward"></i>
+</button>
+<button class="music-btn" id="nextTrack">
+<i class="fas fa-forward"></i>
+</button>
+<button class="music-volume-btn" id="volumeDown">
+<i class="fas fa-volume-down"></i>
+</button>
+<div class="music-volume-controls">
+<input type="range" class="music-volume-slider" id="musicVolumeSlider" min="0" max="100" value="50">
+</div>
+<button class="music-volume-btn" id="volumeUp">
+<i class="fas fa-volume-up"></i>
+</button>
+</div>
+<button class="music-btn" id="musicAdvanced">
+<i class="fas fa-sliders-h"></i>
+</button>
+</div>
+<div class="music-advanced" id="musicAdvancedPanel">
+<div class="music-advanced-header">
+<h3>Advanced Music Controls</h3>
+<button class="close-music-advanced" id="closeMusicAdvanced">
+<i class="fas fa-times"></i>
+</button>
+</div>
+<div class="music-advanced-controls">
+<button class="music-advanced-btn" data-playlist="gaming">
+<i class="fas fa-gamepad"></i> Gaming
+</button>
+<button class="music-advanced-btn active" data-playlist="epic">
+<i class="fas fa-crown"></i> Epic
+</button>
+<button class="music-advanced-btn" data-playlist="chill">
+<i class="fas fa-moon"></i> Chill
+</button>
+<button class="music-advanced-btn" data-playlist="cyber">
+<i class="fas fa-robot"></i> Cyber
+</button>
+</div>
+<div class="music-advanced-volume">
+<span>Volume:</span>
+<input type="range" class="volume-slider" id="advancedVolume" min="0" max="100" value="50">
+</div>
+</div>
+<div class="color-picker-container" id="colorPicker">
+<div class="color-picker-header">
+<h3><i class="fas fa-palette"></i> Custom Color</h3>
+<button class="close-color-picker" id="closeColorPicker">
+<i class="fas fa-times"></i>
+</button>
+</div>
+<div class="color-input-container">
+<input type="color" id="customColorInput" value="#d80000">
+<span class="color-input-label">Choose a custom accent color</span>
+</div>
+<div class="color-presets">
+<div class="color-preset" style="background: linear-gradient(135deg, #d80000, #ff3333);" data-color="#d80000"></div>
+<div class="color-preset" style="background: linear-gradient(135deg, #00f3ff, #0080ff);" data-color="#00f3ff"></div>
+<div class="color-preset" style="background: linear-gradient(135deg, #00ff00, #00cc00);" data-color="#00ff00"></div>
+<div class="color-preset" style="background: linear-gradient(135deg, #ff00ff, #cc00cc);" data-color="#ff00ff"></div>
+<div class="color-preset" style="background: linear-gradient(135deg, #ff9900, #ff6600);" data-color="#ff9900"></div>
+<div class="color-preset" style="background: linear-gradient(135deg, #9d00ff, #6600cc);" data-color="#9d00ff"></div>
+<div class="color-preset" style="background: linear-gradient(135deg, #00ffff, #009999);" data-color="#00ffff"></div>
+<div class="color-preset" style="background: linear-gradient(135deg, #ffff00, #ffcc00);" data-color="#ffff00"></div>
+<div class="color-preset" style="background: linear-gradient(135deg, #ff0000, #cc0000);" data-color="#ff0000"></div>
+<div class="color-preset" style="background: linear-gradient(135deg, #0000ff, #000099);" data-color="#0000ff"></div>
+</div>
+<button class="color-apply-btn" id="applyColor">
+<i class="fas fa-check"></i> Apply Color
+</button>
+</div>
+<div class="overlay" id="colorPickerOverlay"></div>
+<div class="page-transition" id="pageTransition"></div>
+<div class="fullscreen-modal" id="fullscreenModal">
+<div class="modal-content">
+<button class="close-modal" id="closeModal">&times;</button>
+<img id="fullscreenImage" src="" alt="Fullscreen view">
+<div class="image-info" id="imageInfo"></div>
+<div class="modal-controls">
+<button class="modal-btn" id="prevImage">
+<i class="fas fa-chevron-left"></i>
+</button>
+<button class="modal-btn" id="zoomImage">
+<i class="fas fa-search-plus"></i>
+</button>
+<button class="modal-btn" id="nextImage">
+<i class="fas fa-chevron-right"></i>
+</button>
+</div>
+</div>
+</div>
+<div class="billy-profile" style="
+    position: fixed;
+    bottom: 40px;
+    left: 40px;
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    padding: 20px;
+    border: 2px solid var(--accent);
+    backdrop-filter: blur(10px);
+    max-width: 300px;
+    z-index: 999;
+    display: none;
+    animation: fadeIn 0.5s ease;
+">
+    <button class="close-profile" style="
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        background: none;
+        border: none;
+        color: var(--text);
+        font-size: 20px;
+        cursor: pointer;
+    ">&times;</button>
+    
+    <div style="text-align: center; margin-bottom: 15px;">
+        <img src="https://cdn.discordapp.com/avatars/847362714551582720/1d4e6b3166bde3b8d37b6d6b5c5f5b5c.webp?size=256" 
+             alt="Billy" 
+             style="
+                width: 100px;
+                height: 100px;
+                border-radius: 50%;
+                border: 3px solid var(--accent);
+                margin-bottom: 10px;
+             ">
+        <h3 style="color: var(--accent); margin-bottom: 5px;">Billy</h3>
+        <p style="color: var(--text); opacity: 0.9; font-size: 14px;">
+            Web Developer & Community Manager<br>
+            Discord: @billy<br>
+            Creator of Hell Queen'z Website
+        </p>
+    </div>
+    
+    <div style="margin-top: 15px; padding-top: 15px; border-top: 1px solid rgba(255,255,255,0.1);">
+        <p style="font-size: 12px; color: var(--text); opacity: 0.8;">
+            Special thanks to Billy for developing and maintaining this amazing gaming community website!
+        </p>
+    </div>
+</div>
+<script>
+    const footer = document.querySelector('footer');
+const billyLink = document.createElement('div');
+billyLink.innerHTML = `
+    <div style="margin-top: 20px;">
+        <a href="#" id="showBillyProfile" style="
+            color: var(--accent);
+            text-decoration: none;
+            font-size: 14px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            background: rgba(var(--accent-rgb), 0.1);
+            border-radius: 20px;
+            transition: all 0.3s ease;
+        ">
+            <i class="fas fa-code"></i>
+            Web Maker : Billy
+        </a>
+    </div>
+`;
+
+footer.insertBefore(billyLink, footer.querySelector('small'));
+
+// Billy profile functionality
+const showBillyProfile = document.getElementById('showBillyProfile');
+const billyProfile = document.querySelector('.billy-profile');
+const closeProfile = document.querySelector('.close-profile');
+
+showBillyProfile.addEventListener('click', (e) => {
+    e.preventDefault();
+    billyProfile.style.display = 'block';
+});
+
+closeProfile.addEventListener('click', () => {
+    billyProfile.style.display = 'none';
+});
+
+// Close profile when clicking outside
+document.addEventListener('click', (e) => {
+    if (!billyProfile.contains(e.target) && e.target !== showBillyProfile) {
+        billyProfile.style.display = 'none';
+    }
+});
+  // Theme Management System
+const themeButtons = document.querySelectorAll('.theme-btn');
+const themeSelector = document.getElementById('themeSelector');
+const themeToggle = document.getElementById('theme-toggle');
+const body = document.body;
+const cyberBg = document.getElementById('cyberBg');
+const matrixBg = document.getElementById('matrixBg');
+const amethystBg = document.getElementById('amethystBg');
+const sunsetBg = document.getElementById('sunsetBg');
+
+themeToggle.addEventListener('click', (e) => {
+    e.stopPropagation();
+    themeSelector.style.display = themeSelector.style.display === 'none' ? 'block' : 'none';
+});
+
+document.addEventListener('click', (e) => {
+    if (!themeSelector.contains(e.target) && !themeToggle.contains(e.target)) {
+        themeSelector.style.display = 'none';
+    }
+});
+
+function changeTheme(themeName) {
+    body.classList.remove('theme-cyber', 'theme-matrix', 'theme-amethyst', 'theme-sunset');
+    const transition = document.createElement('div');
+    transition.style.cssText = `
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 10000;
+        pointer-events: none;
+        opacity: 0;
+        transition: opacity 0.5s ease;
+    `;
+    let bgColor, effectHTML, icon;
+    switch(themeName) {
+        case 'cyber':
+            body.classList.add('theme-cyber');
+            bgColor = '#00f3ff';
+            icon = 'fa-robot';
+            cyberBg.style.display = 'block';
+            matrixBg.style.display = 'none';
+            amethystBg.style.display = 'none';
+            sunsetBg.style.display = 'none';
+            break;
+        case 'matrix':
+            body.classList.add('theme-matrix');
+            bgColor = '#00ff00';
+            icon = 'fa-code';
+            cyberBg.style.display = 'none';
+            matrixBg.style.display = 'block';
+            amethystBg.style.display = 'none';
+            sunsetBg.style.display = 'none';
+            break;
+        case 'amethyst':
+            body.classList.add('theme-amethyst');
+            bgColor = '#9d00ff';
+            icon = 'fa-gem';
+            cyberBg.style.display = 'none';
+            matrixBg.style.display = 'none';
+            amethystBg.style.display = 'block';
+            sunsetBg.style.display = 'none';
+            break;
+        case 'sunset':
+            body.classList.add('theme-sunset');
+            bgColor = '#ff6600';
+            icon = 'fa-sun';
+            cyberBg.style.display = 'none';
+            matrixBg.style.display = 'none';
+            amethystBg.style.display = 'none';
+            sunsetBg.style.display = 'block';
+            break;
+        default:
+            bgColor = '#d80000';
+            icon = 'fa-fire';
+            cyberBg.style.display = 'none';
+            matrixBg.style.display = 'none';
+            amethystBg.style.display = 'none';
+            sunsetBg.style.display = 'none';
+    }
+    transition.style.background = `radial-gradient(circle, ${bgColor}20 0%, transparent 70%)`;
+    transition.innerHTML = `<div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:5rem;color:${bgColor};text-shadow:0 0 30px ${bgColor};"><i class="fas ${icon}"></i></div>`;
+    document.body.appendChild(transition);
+    setTimeout(() => {
+        transition.style.opacity = '1';
+    }, 10);
+    setTimeout(() => {
+        transition.style.opacity = '0';
+        setTimeout(() => {
+            document.body.removeChild(transition);
+        }, 500);
+    }, 800);
+    themeButtons.forEach(btn => {
+        btn.classList.remove('active');
+        if(btn.dataset.theme === themeName) {
+            btn.classList.add('active');
+        }
+    });
+    localStorage.setItem('hqz-theme', themeName);
+}
+
+themeButtons.forEach(button => {
+    button.addEventListener('click', () => {
+        const theme = button.dataset.theme;
+        changeTheme(theme);
+        themeSelector.style.display = 'none';
+        const audio = new Audio('https://assets.mixkit.co/sfx/preview/mixkit-select-click-1109.mp3');
+        audio.volume = 0.3;
+        audio.play();
+    });
+});
+
+const savedTheme = localStorage.getItem('hqz-theme') || 'default';
+changeTheme(savedTheme);
+
+// Enhanced Navigation System
+const navLinks = document.querySelectorAll('nav a[data-link]');
+const sections = document.querySelectorAll('section[id$="Page"]');
+const mainHero = document.getElementById('mainHero');
+const navigationLoader = document.getElementById('navigationLoader');
+const loaderProgressBar = document.getElementById('loaderProgressBar');
+const loaderPageName = document.getElementById('loaderPageName');
+const pageTransition = document.getElementById('pageTransition');
+
+function showNavigationLoader(pageName) {
+    navigationLoader.classList.add('active');
+    loaderPageName.textContent = pageName;
+    let progress = 0;
+    const interval = setInterval(() => {
+        progress += Math.random() * 20;
+        if (progress > 100) progress = 100;
+        loaderProgressBar.style.width = `${progress}%`;
+        if (progress === 100) {
+            clearInterval(interval);
+            setTimeout(() => {
+                navigationLoader.classList.remove('active');
+            }, 300);
+        }
+    }, 50);
+}
+
+function navigateToSection(target) {
+    sections.forEach(section => {
+        section.style.display = 'none';
+        section.classList.remove('active');
+    });
+    mainHero.style.display = 'none';
+    mainHero.classList.remove('active');
+    let sectionId;
+    switch(target) {
+        case 'home':
+            mainHero.style.display = 'flex';
+            mainHero.classList.add('active');
+            return;
+        case 'story-rules':
+            sectionId = 'storyRulesPage';
+            break;
+        case 'support':
+            sectionId = 'supportPage';
+            break;
+        case 'gallery':
+            sectionId = 'galleryPage';
+            break;
+        case 'gallery-panel':
+            sectionId = 'galleryPanelPage';
+            break;
+        case 'servers':
+            sectionId = 'serversPage';
+            break;
+        case 'clips':
+            sectionId = 'clipsPage';
+            break;
+        default:
+            sectionId = target + 'Page';
+    }
+    const targetSection = document.getElementById(sectionId);
+    if (targetSection) {
+        targetSection.style.display = 'block';
+        setTimeout(() => {
+            targetSection.classList.add('active');
+        }, 50);
+    }
+    navLinks.forEach(link => {
+        link.classList.remove('active');
+        if (link.dataset.link === target) {
+            link.classList.add('active');
+        }
+    });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+navLinks.forEach(link => {
+    link.addEventListener('click', (e) => {
+        e.preventDefault();
+        const target = link.dataset.link;
+        pageTransition.classList.add('active');
+        showNavigationLoader(target.charAt(0).toUpperCase() + target.slice(1));
+        setTimeout(() => {
+            navigateToSection(target);
+            pageTransition.classList.remove('active');
+        }, 600);
+    });
+});
+
+const mobileMenuToggle = document.getElementById('mobileMenuToggle');
+const nav = document.querySelector('nav');
+
+mobileMenuToggle.addEventListener('click', () => {
+    mobileMenuToggle.classList.toggle('active');
+    nav.classList.toggle('active');
+});
+
+document.addEventListener('click', (e) => {
+    if (!nav.contains(e.target) && !mobileMenuToggle.contains(e.target)) {
+        mobileMenuToggle.classList.remove('active');
+        nav.classList.remove('active');
+    }
+});
+
+document.getElementById('exploreCommunity').addEventListener('click', () => {
+    navigateToSection('servers');
+});
+
+document.getElementById('joinNow').addEventListener('click', () => {
+    document.getElementById('joinDiscordBtn').click();
+});
+
+// Enhanced Bot System
+const botButton = document.getElementById('botButton');
+const chatBotWindow = document.getElementById('chatBotWindow');
+const chatOverlay = document.getElementById('chatOverlay');
+const closeChat = document.getElementById('closeChat');
+const chatInput = document.getElementById('chatInput');
+const sendMessage = document.getElementById('sendMessage');
+const chatMessages = document.getElementById('chatMessages');
+
+const botResponses = {
+    greeting: ["Welcome to Hell Queen'z! How can I assist you today?", "Hello there! Ready to conquer some games?", "Hey! Looking for servers or community info?"],
+    servers: ["We have 6 active Bomb Squad servers running 24/7! Check the Servers section for all IPs and details.", "Our servers feature custom maps, tournaments, and active moderators. Which one interests you?"],
+    discord: ["Join our Discord for instant support, voice channels, and exclusive events: discord.gg/hellqueenz", "Our Discord has 10,000+ members, custom bots, and weekly giveaways!"],
+    help: ["I can help with: Server info, Discord invites, Community rules, and Technical support.", "What specific help do you need? I'm here to assist!"]
+};
+
+botButton.addEventListener('click', () => {
+    chatBotWindow.classList.add('active');
+    chatOverlay.classList.add('active');
+    chatInput.focus();
+});
+
+function closeChatBot() {
+    chatBotWindow.classList.remove('active');
+    chatOverlay.classList.remove('active');
+}
+
+closeChat.addEventListener('click', closeChatBot);
+chatOverlay.addEventListener('click', closeChatBot);
+
+function sendUserMessage(message) {
+    const messageDiv = document.createElement('div');
+    messageDiv.className = 'message user-message';
+    messageDiv.innerHTML = `
+        <div class="message-content">
+            <p>${message}</p>
+        </div>
+        <div class="message-time">${new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})}</div>
+    `;
+    chatMessages.appendChild(messageDiv);
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+}
+
+function sendBotMessage(message, options = null) {
+    const typingDiv = document.createElement('div');
+    typingDiv.className = 'message bot-message';
+    typingDiv.innerHTML = `
+        <div class="typing-indicator">
+            <div>Inferno Bot is typing</div>
+            <div class="typing-dots">
+                <div class="typing-dot"></div>
+                <div class="typing-dot"></div>
+                <div class="typing-dot"></div>
+            </div>
+        </div>
+    `;
+    chatMessages.appendChild(typingDiv);
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+    setTimeout(() => {
+        chatMessages.removeChild(typingDiv);
+        const messageDiv = document.createElement('div');
+        messageDiv.className = 'message bot-message';
+        let messageContent = `<div class="message-content"><p>${message}</p>`;
+        if (options) {
+            messageContent += `<div class="quick-options" style="margin-top: 15px; display: flex; gap: 10px; flex-wrap: wrap;">`;
+            options.forEach(option => {
+                messageContent += `<button class="btn" style="font-size: 12px; padding: 8px 12px;" onclick="handleQuickOption('${option.action}')">${option.text}</button>`;
+            });
+            messageContent += `</div>`;
+        }
+        messageContent += `</div>`;
+        messageDiv.innerHTML = messageContent + `
+            <div class="message-time">${new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})}</div>
+        `;
+        chatMessages.appendChild(messageDiv);
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+    }, 1500);
+}
+
+window.handleQuickOption = function(action) {
+    switch(action) {
+        case 'servers':
+            sendUserMessage("Tell me about your servers");
+            setTimeout(() => sendBotMessage(botResponses.servers[0]), 500);
+            break;
+        case 'discord':
+            sendUserMessage("How do I join Discord?");
+            setTimeout(() => sendBotMessage(botResponses.discord[0]), 500);
+            break;
+    }
+};
+
+sendMessage.addEventListener('click', () => {
+    const message = chatInput.value.trim();
+    if (message) {
+        sendUserMessage(message);
+        chatInput.value = '';
+        setTimeout(() => {
+            const lowerMsg = message.toLowerCase();
+            if (lowerMsg.includes('hello') || lowerMsg.includes('hi') || lowerMsg.includes('hey')) {
+                sendBotMessage(botResponses.greeting[Math.floor(Math.random() * botResponses.greeting.length)], [
+                    {text: "Servers Info", action: "servers"},
+                    {text: "Join Discord", action: "discord"}
+                ]);
+            } else if (lowerMsg.includes('server')) {
+                sendBotMessage(botResponses.servers[Math.floor(Math.random() * botResponses.servers.length)]);
+            } else if (lowerMsg.includes('discord')) {
+                sendBotMessage(botResponses.discord[Math.floor(Math.random() * botResponses.discord.length)]);
+            } else if (lowerMsg.includes('help')) {
+                sendBotMessage(botResponses.help[Math.floor(Math.random() * botResponses.help.length)], [
+                    {text: "Server Issues", action: "servers"},
+                    {text: "Community Help", action: "discord"}
+                ]);
+            } else {
+                sendBotMessage("I'm not sure about that. Try asking about servers, Discord, or type 'help' for assistance.", [
+                    {text: "Get Help", action: "help"},
+                    {text: "View Servers", action: "servers"}
+                ]);
+            }
+        }, 1000);
+    }
+});
+
+chatInput.addEventListener('keypress', (e) => {
+    if (e.key === 'Enter') {
+        sendMessage.click();
+    }
+});
+
+// Enhanced Settings System
+const openSettings = document.getElementById('open-settings');
+const settingsWindow = document.getElementById('settingsWindow');
+const settingsOverlay = document.getElementById('settingsOverlay');
+const closeSettings = document.getElementById('closeSettings');
+const saveSettings = document.getElementById('saveSettings');
+const resetSettings = document.getElementById('resetSettings');
+
+openSettings.addEventListener('click', () => {
+    settingsWindow.classList.add('active');
+    settingsOverlay.classList.add('active');
+});
+
+function closeSettingsWindow() {
+    settingsWindow.classList.remove('active');
+    settingsOverlay.classList.remove('active');
+}
+
+closeSettings.addEventListener('click', closeSettingsWindow);
+settingsOverlay.addEventListener('click', closeSettingsWindow);
+
+const darkModeToggle = document.getElementById('darkModeToggle');
+const animationsToggle = document.getElementById('animationsToggle');
+const gameNotificationsToggle = document.getElementById('gameNotificationsToggle');
+const autoConnectToggle = document.getElementById('autoConnectToggle');
+const musicVolume = document.getElementById('musicVolume');
+const effectsVolume = document.getElementById('effectsVolume');
+const musicVolumeValue = document.getElementById('musicVolumeValue');
+const effectsVolumeValue = document.getElementById('effectsVolumeValue');
+
+musicVolume.addEventListener('input', () => {
+    musicVolumeValue.textContent = `${musicVolume.value}%`;
+});
+
+effectsVolume.addEventListener('input', () => {
+    effectsVolumeValue.textContent = `${effectsVolume.value}%`;
+});
+
+saveSettings.addEventListener('click', () => {
+    const settings = {
+        darkMode: darkModeToggle.checked,
+        animations: animationsToggle.checked,
+        gameNotifications: gameNotificationsToggle.checked,
+        autoConnect: autoConnectToggle.checked,
+        musicVolume: musicVolume.value,
+        effectsVolume: effectsVolume.value
+    };
+    localStorage.setItem('hqz-settings', JSON.stringify(settings));
+    showNotification('Settings saved successfully!', 'success');
+    closeSettingsWindow();
+});
+
+resetSettings.addEventListener('click', () => {
+    if (confirm('Reset all settings to default?')) {
+        localStorage.removeItem('hqz-settings');
+        darkModeToggle.checked = true;
+        animationsToggle.checked = true;
+        gameNotificationsToggle.checked = true;
+        autoConnectToggle.checked = false;
+        musicVolume.value = 50;
+        effectsVolume.value = 70;
+        musicVolumeValue.textContent = '50%';
+        effectsVolumeValue.textContent = '70%';
+        showNotification('Settings reset to default!', 'success');
+    }
+});
+
+function loadSettings() {
+    const saved = localStorage.getItem('hqz-settings');
+    if (saved) {
+        const settings = JSON.parse(saved);
+        darkModeToggle.checked = settings.darkMode;
+        animationsToggle.checked = settings.animations;
+        gameNotificationsToggle.checked = settings.gameNotifications;
+        autoConnectToggle.checked = settings.autoConnect;
+        musicVolume.value = settings.musicVolume;
+        effectsVolume.value = settings.effectsVolume;
+        musicVolumeValue.textContent = `${settings.musicVolume}%`;
+        effectsVolumeValue.textContent = `${settings.effectsVolume}%`;
+    }
+}
+
+// Enhanced Music Player
+const musicToggle = document.getElementById('musicToggle');
+const musicIcon = document.getElementById('musicIcon');
+const currentTrack = document.getElementById('currentTrack');
+const prevTrack = document.getElementById('prevTrack');
+const nextTrack = document.getElementById('nextTrack');
+const musicVolumeSlider = document.getElementById('musicVolumeSlider');
+const volumeDown = document.getElementById('volumeDown');
+const volumeUp = document.getElementById('volumeUp');
+const musicAdvanced = document.getElementById('musicAdvanced');
+const musicAdvancedPanel = document.getElementById('musicAdvancedPanel');
+const closeMusicAdvanced = document.getElementById('closeMusicAdvanced');
+
+const musicPlaylists = {
+    gaming: [
+        { name: "Gaming Anthem", icon: "fa-gamepad" },
+        { name: "Battle Theme", icon: "fa-crosshairs" },
+        { name: "Victory March", icon: "fa-trophy" }
+    ],
+    epic: [
+        { name: "Hellfire Anthem", icon: "fa-fire" },
+        { name: "Dragon's Flight", icon: "fa-dragon" },
+        { name: "Inferno Symphony", icon: "fa-crown" }
+    ],
+    chill: [
+        { name: "Lofi Beats", icon: "fa-moon" },
+        { name: "Cyber Rain", icon: "fa-cloud" },
+        { name: "Neon Dreams", icon: "fa-star" }
+    ],
+    cyber: [
+        { name: "Synthwave Drive", icon: "fa-robot" },
+        { name: "Neon City", icon: "fa-city" },
+        { name: "Digital Dreams", icon: "fa-microchip" }
+    ]
+};
+
+let isPlaying = false;
+let currentPlaylist = 'epic';
+let currentTrackIndex = 0;
+
+musicToggle.addEventListener('click', () => {
+    isPlaying = !isPlaying;
+    musicIcon.className = isPlaying ? 'fas fa-pause' : 'fas fa-play';
+    musicToggle.classList.toggle('playing', isPlaying);
+    if (isPlaying) {
+        currentTrack.textContent = musicPlaylists[currentPlaylist][currentTrackIndex].name;
+    }
+});
+
+prevTrack.addEventListener('click', () => {
+    currentTrackIndex = (currentTrackIndex - 1 + musicPlaylists[currentPlaylist].length) % musicPlaylists[currentPlaylist].length;
+    currentTrack.textContent = musicPlaylists[currentPlaylist][currentTrackIndex].name;
+    if (isPlaying) {
+        showNotification(`Now playing: ${currentTrack.textContent}`, 'success');
+    }
+});
+
+nextTrack.addEventListener('click', () => {
+    currentTrackIndex = (currentTrackIndex + 1) % musicPlaylists[currentPlaylist].length;
+    currentTrack.textContent = musicPlaylists[currentPlaylist][currentTrackIndex].name;
+    if (isPlaying) {
+        showNotification(`Now playing: ${currentTrack.textContent}`, 'success');
+    }
+});
+
+musicVolumeSlider.addEventListener('input', () => {
+});
+
+volumeDown.addEventListener('click', () => {
+    musicVolumeSlider.value = Math.max(0, parseInt(musicVolumeSlider.value) - 10);
+});
+
+volumeUp.addEventListener('click', () => {
+    musicVolumeSlider.value = Math.min(100, parseInt(musicVolumeSlider.value) + 10);
+});
+
+musicAdvanced.addEventListener('click', () => {
+    musicAdvancedPanel.classList.add('active');
+});
+
+closeMusicAdvanced.addEventListener('click', () => {
+    musicAdvancedPanel.classList.remove('active');
+});
+
+document.querySelectorAll('.music-advanced-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+        document.querySelectorAll('.music-advanced-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentPlaylist = btn.dataset.playlist;
+        currentTrackIndex = 0;
+        currentTrack.textContent = musicPlaylists[currentPlaylist][currentTrackIndex].name;
+        if (isPlaying) {
+            showNotification(`Switched to ${currentPlaylist} playlist`, 'success');
+        }
+    });
+});
+
+// Enhanced Color Picker
+const openColorPicker = document.getElementById('openColorPicker');
+const colorPicker = document.getElementById('colorPicker');
+const colorPickerOverlay = document.getElementById('colorPickerOverlay');
+const closeColorPicker = document.getElementById('closeColorPicker');
+const customColorInput = document.getElementById('customColorInput');
+const applyColor = document.getElementById('applyColor');
+const colorPresets = document.querySelectorAll('.color-preset');
+
+openColorPicker.addEventListener('click', () => {
+    colorPicker.classList.add('active');
+    colorPickerOverlay.classList.add('active');
+});
+
+closeColorPicker.addEventListener('click', () => {
+    colorPicker.classList.remove('active');
+    colorPickerOverlay.classList.remove('active');
+});
+
+colorPickerOverlay.addEventListener('click', () => {
+    colorPicker.classList.remove('active');
+    colorPickerOverlay.classList.remove('active');
+});
+
+colorPresets.forEach(preset => {
+    preset.addEventListener('click', () => {
+        colorPresets.forEach(p => p.classList.remove('active'));
+        preset.classList.add('active');
+        customColorInput.value = preset.dataset.color;
+    });
+});
+
+applyColor.addEventListener('click', () => {
+    const color = customColorInput.value;
+    const r = parseInt(color.slice(1, 3), 16);
+    const g = parseInt(color.slice(3, 5), 16);
+    const b = parseInt(color.slice(5, 7), 16);
+    const accent2 = `rgb(${Math.min(r + 30, 255)}, ${Math.min(g + 30, 255)}, ${Math.min(b + 30, 255)})`;
+    const accent3 = `rgb(${Math.min(r + 60, 255)}, ${Math.min(g + 60, 255)}, ${Math.min(b + 60, 255)})`;
+    document.documentElement.style.setProperty('--accent', color);
+    document.documentElement.style.setProperty('--accent-2', accent2);
+    document.documentElement.style.setProperty('--accent-3', accent3);
+    showNotification('Theme color updated!', 'success');
+    colorPicker.classList.remove('active');
+    colorPickerOverlay.classList.remove('active');
+    const settings = JSON.parse(localStorage.getItem('hqz-settings') || '{}');
+    settings.customColor = color;
+    localStorage.setItem('hqz-settings', JSON.stringify(settings));
+});
+
+// Server Copy IP functionality
+const copyButtons = document.querySelectorAll('.copy-ip');
+const copyNotification = document.createElement('div');
+copyNotification.className = 'copy-notification';
+copyNotification.innerHTML = '<i class="fas fa-check"></i> IP copied to clipboard!';
+document.body.appendChild(copyNotification);
+
+copyButtons.forEach(button => {
+    button.addEventListener('click', () => {
+        const ip = button.dataset.ip;
+        const port = button.dataset.port;
+        const text = `${ip}:${port}`;
+        navigator.clipboard.writeText(text).then(() => {
+            copyNotification.classList.add('show');
+            setTimeout(() => {
+                copyNotification.classList.remove('show');
+            }, 2000);
+        });
+    });
+});
+
+// Quick Connect buttons
+const quickConnectButtons = document.querySelectorAll('.quick-connect');
+quickConnectButtons.forEach(button => {
+    button.addEventListener('click', () => {
+        const ip = button.dataset.ip;
+        const port = button.dataset.port;
+        showNotification(`Connecting to ${ip}:${port}...`, 'success');
+    });
+});
+
+// Gallery Panel functionality
+const galleryPanelSlides = document.querySelectorAll('.gallery-panel-slide');
+const galleryPanelIndicators = document.querySelectorAll('.gallery-panel-indicator');
+const galleryPanelArrowLeft = document.querySelector('.gallery-panel-arrow-left');
+const galleryPanelArrowRight = document.querySelector('.gallery-panel-arrow-right');
+let currentSlide = 0;
+
+function showSlide(index) {
+    galleryPanelSlides.forEach(slide => slide.classList.remove('active'));
+    galleryPanelIndicators.forEach(indicator => indicator.classList.remove('active'));
+    galleryPanelSlides[index].classList.add('active');
+    galleryPanelIndicators[index].classList.add('active');
+    currentSlide = index;
+}
+
+galleryPanelArrowLeft.addEventListener('click', () => {
+    let newIndex = currentSlide - 1;
+    if (newIndex < 0) newIndex = galleryPanelSlides.length - 1;
+    showSlide(newIndex);
+});
+
+galleryPanelArrowRight.addEventListener('click', () => {
+    let newIndex = currentSlide + 1;
+    if (newIndex >= galleryPanelSlides.length) newIndex = 0;
+    showSlide(newIndex);
+});
+
+galleryPanelIndicators.forEach((indicator, index) => {
+    indicator.addEventListener('click', () => {
+        showSlide(index);
+    });
+});
+
+setInterval(() => {
+    if (document.getElementById('galleryPanelPage').style.display === 'block') {
+        let newIndex = currentSlide + 1;
+        if (newIndex >= galleryPanelSlides.length) newIndex = 0;
+        showSlide(newIndex);
+    }
+}, 5000);
+
+// Fullscreen Gallery functionality
+const galleryItems = document.querySelectorAll('.gallery-item img');
+const fullscreenModal = document.getElementById('fullscreenModal');
+const fullscreenImage = document.getElementById('fullscreenImage');
+const closeModal = document.getElementById('closeModal');
+const prevImage = document.getElementById('prevImage');
+const nextImage = document.getElementById('nextImage');
+const zoomImage = document.getElementById('zoomImage');
+let currentImageIndex = 0;
+let isZoomed = false;
+
+galleryItems.forEach((img, index) => {
+    const fullscreenBtn = document.createElement('button');
+    fullscreenBtn.className = 'fullscreen-btn';
+    fullscreenBtn.innerHTML = '<i class="fas fa-expand"></i>';
+    fullscreenBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        currentImageIndex = index;
+        openFullscreen(img.src);
+    });
+    img.parentElement.appendChild(fullscreenBtn);
+    img.addEventListener('click', () => {
+        currentImageIndex = index;
+        openFullscreen(img.src);
+    });
+});
+
+function openFullscreen(src) {
+    fullscreenImage.src = src;
+    fullscreenModal.classList.add('active');
+    isZoomed = false;
+    fullscreenImage.classList.remove('zoomed');
+}
+
+closeModal.addEventListener('click', () => {
+    fullscreenModal.classList.remove('active');
+});
+
+prevImage.addEventListener('click', () => {
+    currentImageIndex = (currentImageIndex - 1 + galleryItems.length) % galleryItems.length;
+    fullscreenImage.src = galleryItems[currentImageIndex].src;
+    isZoomed = false;
+    fullscreenImage.classList.remove('zoomed');
+});
+
+nextImage.addEventListener('click', () => {
+    currentImageIndex = (currentImageIndex + 1) % galleryItems.length;
+    fullscreenImage.src = galleryItems[currentImageIndex].src;
+    isZoomed = false;
+    fullscreenImage.classList.remove('zoomed');
+});
+
+zoomImage.addEventListener('click', () => {
+    isZoomed = !isZoomed;
+    fullscreenImage.classList.toggle('zoomed', isZoomed);
+});
+
+fullscreenImage.addEventListener('click', () => {
+    isZoomed = !isZoomed;
+    fullscreenImage.classList.toggle('zoomed', isZoomed);
+});
+
+// Utility functions
+function showNotification(message, type) {
+    const notification = document.createElement('div');
+    notification.className = `setting-notification ${type}`;
+    notification.innerHTML = `<i class="fas fa-${type === 'success' ? 'check' : 'exclamation'}"></i> ${message}`;
+    document.body.appendChild(notification);
+    setTimeout(() => {
+        notification.classList.add('show');
+    }, 10);
+    setTimeout(() => {
+        notification.classList.remove('show');
+        setTimeout(() => {
+            document.body.removeChild(notification);
+        }, 300);
+    }, 3000);
+}
+
+// Initialize everything
+window.addEventListener('DOMContentLoaded', () => {
+    loadSettings();
+    const lazyElements = document.querySelectorAll('.lazy-fade-in');
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+            }
+        });
+    });
+    lazyElements.forEach(element => observer.observe(element));
+});
+
+// Final initialization
+document.addEventListener('DOMContentLoaded', () => {
+    document.querySelector('footer p').innerHTML = document.querySelector('footer p').innerHTML.replace('2024', new Date().getFullYear());
+    for(let i = 0; i < 20; i++) {
+        const sparkle = document.createElement('div');
+        sparkle.className = 'sparkle';
+        sparkle.style.left = `${Math.random() * 100}vw`;
+        sparkle.style.top = `${Math.random() * 100}vh`;
+        sparkle.style.animationDelay = `${Math.random() * 5}s`;
+        document.querySelector('.scene').appendChild(sparkle);
+    }
+    for(let i = 0; i < 50; i++) {
+        const particle = document.createElement('div');
+        particle.className = 'particle';
+        particle.style.left = `${Math.random() * 100}vw`;
+        particle.style.animationDelay = `${Math.random() * 15}s`;
+        document.querySelector('.particles').appendChild(particle);
+    }
+    setTimeout(() => {
+        const audio = new Audio('https://assets.mixkit.co/sfx/preview/mixkit-game-show-intro-music-687.mp3');
+        audio.volume = 0.3;
+        audio.play().catch(() => {
+        });
+    }, 1000);
+});
+
+// Join Discord button functionality
+document.getElementById('joinDiscordBtn').addEventListener('click', () => {
+    showNotification('Redirecting to Discord...', 'success');
+    setTimeout(() => {
+        window.open('https://discord.gg/example', '_blank');
+    }, 1000);
+});
+</script>
+</body>
+</html>
